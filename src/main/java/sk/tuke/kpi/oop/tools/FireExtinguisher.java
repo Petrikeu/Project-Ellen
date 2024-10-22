@@ -1,15 +1,15 @@
-package sk.tuke.kpi.oop.game;
-
-import sk.tuke.kpi.gamelib.framework.AbstractActor;
+package sk.tuke.kpi.oop.tools;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
-public class FireExtinguisher extends AbstractActor {
-    private int uses;
+public class FireExtinguisher extends BreakableTool {
+    //private int uses;
 
     public FireExtinguisher(){
-        this(1);
+        this.remainingUses = 1;
+        setAnimation(new Animation("sprites/extinguisher.png"));
     }
-    public FireExtinguisher(int uses){
+}
+    /*public FireExtinguisher(int uses){
         this.uses = uses;
         setAnimation(new Animation("sprites/extinguisher.png"));
     }
@@ -25,4 +25,4 @@ public class FireExtinguisher extends AbstractActor {
         }
         if(this.uses < 0) this.uses = 0;
     }
-}
+}*/

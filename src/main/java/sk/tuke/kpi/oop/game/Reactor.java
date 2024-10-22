@@ -1,8 +1,12 @@
 package sk.tuke.kpi.oop.game;
 
-import com.sun.jdi.ShortType;
+import org.jetbrains.annotations.NotNull;
+import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
+import sk.tuke.kpi.oop.game.Actions.PerpetualReactorHeating;
+import sk.tuke.kpi.oop.tools.FireExtinguisher;
+import sk.tuke.kpi.oop.tools.Hammer;
 
 public class Reactor extends AbstractActor {
     private int temperature;
@@ -16,6 +20,16 @@ public class Reactor extends AbstractActor {
     private Animation hotAnimation2;
     private Animation reactor;
     private Animation reactor_extinguished;
+
+
+    @Override
+    public void addedToScene(@NotNull Scene scene) {
+        super.addedToScene(scene); //super ma referenciu rodica
+        //1
+        scene.scheduleAction(new PerpetualReactorHeating(), this);
+        //2
+        new PerpetualReactorHeating().scheduleFor(this);
+    }
 
     public Reactor() {
         temperature = 0;
@@ -40,7 +54,7 @@ public class Reactor extends AbstractActor {
         }
     }
     public void repairWith(Hammer hammer){
-        if(hammer != null && hammer.getUses() > 0 && this.damage > 0 && this.damage <100) {
+        if(hammer != null && this.damage > 0 && this.damage <100) {
             int originalDamage = this.damage;
 
             if(this.damage > 0) hammer.use();
@@ -92,7 +106,7 @@ public class Reactor extends AbstractActor {
         if(this.temperature <=4000) setAnimation(normalAnimation);
         if(this.damage > 50) setAnimation(hotAnimation2);
         //if(this.stav == true) setAnimation(normalAnimation);
-        if(this.stav == false) setAnimation(reactor);
+        if(!this.stav) setAnimation(reactor);
     }
     public void increaseTemperature(int increment){
         if(!this.stav) return;
@@ -116,9 +130,9 @@ public class Reactor extends AbstractActor {
         if(!this.stav) return;
         if(decrement < 0) return;
 
+        if(this.temperature < 0) this.temperature = 0;
         if(this.damage >= 50 && this.damage <100) this.temperature -= decrement/2;
         else if(this.damage < 50) this.temperature -= decrement;
-
         updateAnimation();
     }
 
