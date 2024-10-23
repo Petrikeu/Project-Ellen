@@ -1,4 +1,4 @@
-package sk.tuke.kpi.oop.tools;
+package sk.tuke.kpi.oop.game.tools;
 
 import sk.tuke.kpi.gamelib.graphics.Animation;
 

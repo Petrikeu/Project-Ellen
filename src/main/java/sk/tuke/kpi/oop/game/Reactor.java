@@ -4,9 +4,9 @@ import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
-import sk.tuke.kpi.oop.game.Actions.PerpetualReactorHeating;
-import sk.tuke.kpi.oop.tools.FireExtinguisher;
-import sk.tuke.kpi.oop.tools.Hammer;
+import sk.tuke.kpi.oop.game.actions.PerpetualReactorHeating;
+import sk.tuke.kpi.oop.game.tools.FireExtinguisher;
+import sk.tuke.kpi.oop.game.tools.Hammer;
 
 public class Reactor extends AbstractActor {
     private int temperature;
@@ -28,7 +28,7 @@ public class Reactor extends AbstractActor {
         //1
         scene.scheduleAction(new PerpetualReactorHeating(), this);
         //2
-        new PerpetualReactorHeating().scheduleFor(this);
+        //new PerpetualReactorHeating().scheduleFor(this);
     }
 
     public Reactor() {
@@ -87,54 +87,51 @@ public class Reactor extends AbstractActor {
         updateAnimation();
     }
     public boolean isRunning(){
-        return this.stav; //nemusi byt this
+        return stav; //nemusi byt this
     }
 
-    public int getTemperature(){
+    public int getTemperature(){ //zmena pri float
         return temperature;
     }
     public int getDamage(){
         return damage;
     }
     public void updateAnimation(){
-        if(this.temperature > 4000) setAnimation(hotAnimation);
-        if(this.temperature >= 6000) {
+        if(temperature > 4000) setAnimation(hotAnimation);
+        if(temperature >= 6000) {
             setAnimation(brokenAnimation);
-            this.stav = false;
+            stav = false;
             return;
         }
-        if(this.temperature <=4000) setAnimation(normalAnimation);
-        if(this.damage > 50) setAnimation(hotAnimation2);
-        //if(this.stav == true) setAnimation(normalAnimation);
-        if(!this.stav) setAnimation(reactor);
+        if(temperature <=4000) setAnimation(normalAnimation);
+        if(damage > 50) setAnimation(hotAnimation2);
+        if(!stav) setAnimation(reactor);
     }
     public void increaseTemperature(int increment){
-        if(!this.stav) return;
+        if(!stav) return;
         if(increment < 0) return;
 
-        if (this.damage>66) this.temperature += increment * 2;
-        else if(this.damage >=33) this.temperature += (int)(increment*1.5);
-        else this.temperature += increment;
+        if (damage>66) temperature += increment * 2;
+        else if(damage >=33) temperature += (int)(increment*1.5);
+        else temperature += increment;
 
 
-        if(this.damage < (((this.temperature-2000)*100)/4000) && this.temperature > 2000){
-                this.damage = ((this.temperature-2000)*100)/4000;
+        if(damage < (((temperature-2000)*100)/4000) && temperature > 2000){
+                damage = ((temperature-2000)*100)/4000; //zmena pri float
         }
-        if(this.temperature >= 6000){
-            this.damage = 100;
-            this.stav = false;
+        if(temperature >= 6000){
+            damage = 100;
+            stav = false;
         }
         updateAnimation();
     }
     public void decreaseTemperature(int decrement){
-        if(!this.stav) return;
+        if(!stav) return;
         if(decrement < 0) return;
 
-        if(this.temperature < 0) this.temperature = 0;
-        if(this.damage >= 50 && this.damage <100) this.temperature -= decrement/2;
-        else if(this.damage < 50) this.temperature -= decrement;
+        if(temperature < 0) temperature = 0;
+        if(damage >= 50 && damage <100) temperature -= decrement/2;
+        else if(damage < 50) temperature -= decrement;
         updateAnimation();
     }
-
 }
-//pri svetle nezabudnut na electricity flow
