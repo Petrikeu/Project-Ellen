@@ -43,10 +43,10 @@ public class Light extends AbstractActor {
         return isOn;
     }
 
-    public Animation getLight_on() {
+    public Animation getLighton() {
         return light_on;
     }
-    public Animation getLight_off() {
+    public Animation getLightoff() {
         return light_off;
     }
 }

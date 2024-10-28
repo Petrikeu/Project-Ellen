@@ -1,6 +1,5 @@
 package sk.tuke.kpi.oop.game.tools;
 import sk.tuke.kpi.gamelib.graphics.Animation;
-
 public class Hammer extends BreakableTool {
     //private int uses;
 

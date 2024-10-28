@@ -26,7 +26,7 @@ public class Reactor extends AbstractActor implements Switchable{
     public void addedToScene(@NotNull Scene scene) {
         super.addedToScene(scene); //super ma referenciu rodica
         //1
-        scene.scheduleAction(new PerpetualReactorHeating(), this);
+        scene.scheduleAction(new PerpetualReactorHeating(1), this);
         //2
         //new PerpetualReactorHeating().scheduleFor(this);
     }
@@ -53,18 +53,20 @@ public class Reactor extends AbstractActor implements Switchable{
             setAnimation(reactor_extinguished);
         }
     }
-    public void repairWith(Hammer hammer){
-        if(hammer != null && this.damage > 0 && this.damage <100) {
-            int originalDamage = this.damage;
-
-            if(this.damage > 0) hammer.use();
-            if(this.damage > 0 && this.damage < 100) this.damage -= 50;
-            if(this.damage < 0) this.damage = 0;
-
-            int newTemperature = 2000 + ((originalDamage-50)*4000/100);
-            if(newTemperature < this.temperature) this.temperature = newTemperature;
-            updateAnimation();
+    public boolean repairWith(Hammer hammer){
+        if(hammer==null || damage<=0 || damage>=100){
+            return false;
         }
+        int originalDamage = this.damage;
+
+        if(this.damage > 0) hammer.use();
+        if(this.damage > 0 && this.damage < 100) this.damage -= 50;
+        if(this.damage < 0) this.damage = 0;
+
+        int newTemperature = 2000 + ((originalDamage-50)*4000/100);
+        if(newTemperature < this.temperature) this.temperature = newTemperature;
+        updateAnimation();
+        return true;
     }
     public void addLight(Light light){
         removeLight();

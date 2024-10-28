@@ -7,10 +7,9 @@ import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
-public class Cooler extends AbstractActor {
+public class Cooler extends AbstractActor implements Switchable{
     private Reactor reactor;
     private boolean isOn;
-
     private Animation normalCooler;
 
     public Cooler(Reactor reactor){
@@ -23,7 +22,6 @@ public class Cooler extends AbstractActor {
      public void coolReactor(){
         if(isOn && reactor != null) this.reactor.decreaseTemperature(1);
     }
-
     @Override
     public void addedToScene(@NotNull Scene scene) {
         super.addedToScene(scene);
@@ -37,20 +35,20 @@ public class Cooler extends AbstractActor {
         isOn = false;
         updateAnimation();
     }
-
+    @Override
+    public boolean isOn() {
+        return isOn;
+    }
     public void updateAnimation(){
         if(isOn) normalCooler.play();
         else normalCooler.pause();
     }
-
     public boolean isOnCooler() {
         return isOn;
     }
-
     public Reactor getReactor() {
         return reactor;
     }
-
     public Animation getNormalCooler() {
         return normalCooler;
     }

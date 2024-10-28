@@ -5,9 +5,9 @@ import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.actions.ActionSequence;
 import sk.tuke.kpi.gamelib.actions.Invoke;
 import sk.tuke.kpi.gamelib.actions.Wait;
-import sk.tuke.kpi.gamelib.actions.When;
+//import sk.tuke.kpi.gamelib.actions.When;
 import sk.tuke.kpi.gamelib.framework.Scenario;
-import sk.tuke.kpi.oop.game.tools.Hammer;
+//import sk.tuke.kpi.oop.game.tools.Hammer;
 
 public class Gameplay extends Scenario {
     @Override
@@ -19,14 +19,12 @@ public class Gameplay extends Scenario {
         Cooler cooler = new Cooler(reactor);
         scene.addActor(cooler, 50,50);
         cooler.turnOff();
-        //new Wait<>(5).scheduleFor(cooler);
-        //new Invoke<>(cooler::turnOn).scheduleFor(cooler);
         new ActionSequence<>(
             new Wait<>(5),
             new Invoke<>(cooler::turnOn)
         ).scheduleFor(cooler);
 
-        Hammer hammer = new Hammer();
+        /*Hammer hammer = new Hammer();
         scene.addActor(hammer, 150,150);
         new Invoke<>(() -> {
             reactor.repairWith(hammer);
@@ -34,6 +32,6 @@ public class Gameplay extends Scenario {
         new When<>(
             () -> reactor.getTemperature() >= 3000,
             new Invoke<>(() -> reactor.repairWith(hammer))
-        ).scheduleFor(reactor);
+        ).scheduleFor(reactor);*/
     }
 }
