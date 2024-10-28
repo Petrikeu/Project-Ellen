@@ -8,7 +8,7 @@ import sk.tuke.kpi.oop.game.actions.PerpetualReactorHeating;
 import sk.tuke.kpi.oop.game.tools.FireExtinguisher;
 import sk.tuke.kpi.oop.game.tools.Hammer;
 
-public class Reactor extends AbstractActor {
+public class Reactor extends AbstractActor implements Switchable{
     private int temperature;
     private int damage;
     private boolean stav;
@@ -18,7 +18,7 @@ public class Reactor extends AbstractActor {
     private Animation hotAnimation;
     private Animation brokenAnimation;
     private Animation hotAnimation2;
-    private Animation reactor;
+    private Animation reactorNormal;
     private Animation reactor_extinguished;
 
 
@@ -41,7 +41,7 @@ public class Reactor extends AbstractActor {
         hotAnimation = new Animation("sprites/reactor_hot.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         brokenAnimation = new Animation("sprites/reactor_broken.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         hotAnimation2 = new Animation("sprites/reactor_hot.png", 80, 80, 0.05f, Animation.PlayMode.LOOP_PINGPONG);
-        reactor = new Animation("sprites/reactor.png");
+        reactorNormal = new Animation("sprites/reactor.png");
         reactor_extinguished = new Animation("sprites/reactor_extinguished.png");
 
         updateAnimation();
@@ -86,7 +86,8 @@ public class Reactor extends AbstractActor {
         if(light!=null) light.setElectricityFlow(false);
         updateAnimation();
     }
-    public boolean isRunning(){
+
+    public boolean isOn(){
         return stav; //nemusi byt this
     }
 
@@ -105,7 +106,7 @@ public class Reactor extends AbstractActor {
         }
         if(temperature <=4000) setAnimation(normalAnimation);
         if(damage > 50) setAnimation(hotAnimation2);
-        if(!stav) setAnimation(reactor);
+        if(!stav) setAnimation(reactorNormal);
     }
     public void increaseTemperature(int increment){
         if(!stav) return;

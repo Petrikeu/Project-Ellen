@@ -7,7 +7,7 @@ public class SmartCooler extends Cooler {
     }
     @Override
     public void coolReactor() {
-        if(CoolerIsOn && reactor != null && (reactor.getTemperature() > 2500 || Cooling)) {
+        if(CoolerisOn && reactor != null && (reactor.getTemperature() > 2500 || Cooling)) {
             Cooling = true;
             this.reactor.decreaseTemperature(2);
             updateAnimation();
@@ -19,7 +19,7 @@ public class SmartCooler extends Cooler {
     }
     @Override
     public void updateAnimation() {
-        if(this.CoolerIsOn && Cooling) normalCooler.play();
+        if(this.CoolerisOn && Cooling) normalCooler.play();
         else normalCooler.pause();
     }
 }

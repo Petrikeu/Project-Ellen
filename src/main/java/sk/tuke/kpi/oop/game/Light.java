@@ -35,11 +35,11 @@ public class Light extends AbstractActor {
         updateAnimation();
     }
 
-    public boolean LightIsPowered() {
+    public boolean isLightPowered() {
         return isPowered;
     }
 
-    public boolean LightIsOn() {
+    public boolean isLightOn() {
         return isOn;
     }
 }

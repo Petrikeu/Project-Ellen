@@ -6,12 +6,9 @@ public class BreakableTool extends AbstractActor {
 
     public void use(){
         this.remainingUses--;
-        if(this.remainingUses <= 0){
-            if(getScene() != null) {
-                getScene().removeActor(this);
-            }
+        if(this.remainingUses <= 0 && getScene() != null) {
+            getScene().removeActor(this);
         }
-        //if(this.remainingUses < 0) this.remainingUses = 0;
     }
     public int getRemainingUses(){
         return this.remainingUses;

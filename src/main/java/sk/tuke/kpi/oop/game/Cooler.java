@@ -9,19 +9,19 @@ import sk.tuke.kpi.gamelib.graphics.Animation;
 
 public class Cooler extends AbstractActor {
     public Reactor reactor;
-    public boolean CoolerIsOn;
+    public boolean CoolerisOn;
 
     public Animation normalCooler;
 
     public Cooler(Reactor reactor){
-        CoolerIsOn = false;
+        CoolerisOn = false;
         this.reactor = reactor;
         normalCooler = new Animation("sprites/fan.png", 32,32,0.2f);
         setAnimation(normalCooler);
         normalCooler.pause();
     }
      public void coolReactor(){
-        if(CoolerIsOn && reactor != null) this.reactor.decreaseTemperature(1);
+        if(CoolerisOn && reactor != null) this.reactor.decreaseTemperature(1);
     }
 
     @Override
@@ -30,15 +30,16 @@ public class Cooler extends AbstractActor {
         new Loop<>(new Invoke<>(this::coolReactor)).scheduleFor(this);
     }
     public void turnOn(){
-        CoolerIsOn = true;
+        CoolerisOn = true;
         updateAnimation();
     }
     public void turnOff(){
-        CoolerIsOn = false;
+        CoolerisOn = false;
         updateAnimation();
     }
+
     public void updateAnimation(){
-        if(CoolerIsOn) normalCooler.play();
+        if(CoolerisOn) normalCooler.play();
         else normalCooler.pause();
     }
 }

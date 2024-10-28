@@ -14,7 +14,7 @@ public class DefectiveLight extends Light {
     }
     @Override
     public void updateAnimation() {
-        if(Math.random() < 0.02 && LightIsOn() && LightIsPowered()) {
+        if(Math.random() < 0.02 && isLightOn() && isLightPowered()) {
                 setAnimation(light_on);
         } else {
                 setAnimation(light_off);
