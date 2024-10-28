@@ -5,7 +5,7 @@ import sk.tuke.kpi.gamelib.graphics.Animation;
 public class Mjolnir extends Hammer {
     public Mjolnir() {
         //super(4);
-        this.remainingUses = 4;
+        setRemainingUses(4);
         setAnimation(new Animation("sprites/hammer.png"));
     }
 }

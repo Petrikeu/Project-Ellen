@@ -8,7 +8,7 @@ import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
 public class Helicopter extends AbstractActor {
-    public Animation normalHelicopter;
+    private Animation normalHelicopter;
     private boolean isFollowing;
 
 

@@ -5,7 +5,7 @@ public class Hammer extends BreakableTool {
     //private int uses;
 
     public Hammer() {
-        this.remainingUses = 1;
+        setRemainingUses(1);
         setAnimation(new Animation("sprites/hammer.png"));
 
     }

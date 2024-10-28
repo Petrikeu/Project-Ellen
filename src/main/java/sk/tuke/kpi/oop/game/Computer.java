@@ -5,7 +5,7 @@ import sk.tuke.kpi.gamelib.graphics.Animation;
 
 public class Computer extends AbstractActor {
 
-    Animation normalAnimation;
+    private Animation normalAnimation;
 
     public Computer(){ //most of the time it is public
         normalAnimation = new Animation("sprites/computer.png");

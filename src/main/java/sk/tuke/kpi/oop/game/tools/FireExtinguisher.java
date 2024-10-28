@@ -5,7 +5,7 @@ public class FireExtinguisher extends BreakableTool {
     //private int uses;
 
     public FireExtinguisher(){
-        this.remainingUses = 1;
+        setRemainingUses(1);
         setAnimation(new Animation("sprites/extinguisher.png"));
     }
 }

@@ -7,8 +7,8 @@ public class Light extends AbstractActor {
     private boolean isPowered;
     private boolean isOn;
 
-    public Animation light_on;
-    public Animation light_off;
+    private Animation light_on;
+    private Animation light_off;
 
     public Light() {
         isPowered = false;
@@ -41,5 +41,12 @@ public class Light extends AbstractActor {
 
     public boolean isLightOn() {
         return isOn;
+    }
+
+    public Animation getLight_on() {
+        return light_on;
+    }
+    public Animation getLight_off() {
+        return light_off;
     }
 }
