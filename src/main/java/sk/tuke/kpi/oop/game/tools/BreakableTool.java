@@ -1,9 +1,14 @@
 package sk.tuke.kpi.oop.game.tools;
+import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 
-public class BreakableTool extends AbstractActor {
+public abstract class BreakableTool<A extends Actor> extends AbstractActor implements Usable<A> {
     private int remainingUses;
 
+    public BreakableTool(int remainingUses){
+        this.remainingUses = remainingUses;
+        //this was not here
+    }
     public void use(){
         this.remainingUses--;
         if(this.remainingUses <= 0 && getScene() != null) {
@@ -16,4 +21,11 @@ public class BreakableTool extends AbstractActor {
     public void setRemainingUses(int uses){
         this.remainingUses = uses;
     }
+
+    @Override
+    public void useWith(A actor) {
+        use();
+    }
+
+    //public abstract void useWith(Reactor reactor);
 }

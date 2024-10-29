@@ -3,50 +3,61 @@ package sk.tuke.kpi.oop.game;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
-public class Light extends AbstractActor {
+public class Light extends AbstractActor implements Switchable, EnergyConsumer{
     private boolean isPowered;
     private boolean isOn;
 
-    private Animation light_on;
-    private Animation light_off;
+    private Animation lightoOn;
+    private Animation lightOff;
 
     public Light() {
         isPowered = false;
         isOn = false;
 
-        light_on = new Animation(("sprites/light_on.png"));
-        light_off = new Animation(("sprites/light_off.png"));
+        lightoOn = new Animation(("sprites/light_on.png"));
+        lightOff = new Animation(("sprites/light_off.png"));
 
         updateAnimation();
     }
     public void updateAnimation(){
         if(isPowered && isOn) {
-            setAnimation(light_on);
+            setAnimation(lightoOn);
         } else {
-            setAnimation(light_off);
+            setAnimation(lightOff);
         }
     }
-    public void toggle(){
-        isOn = !isOn;
-        updateAnimation();
-    }
-    public void setElectricityFlow(boolean electricity){
-        this.isPowered = electricity;
+    @Override
+    public void turnOff() {
+        isOn = false;
         updateAnimation();
     }
 
-    public boolean isLightPowered() {
-        return isPowered;
-    }
-
-    public boolean isLightOn() {
+    @Override
+    public boolean isOn() {
         return isOn;
     }
 
+    @Override
+    public void turnOn() {
+        isOn = true;
+        updateAnimation();
+    }
+    public boolean isLightPowered() {
+        return isPowered;
+    }
+    public boolean isLightOn() {
+        return isOn;
+    }
     public Animation getLighton() {
-        return light_on;
+        return lightoOn;
     }
     public Animation getLightoff() {
-        return light_off;
+        return lightOff;
+    }
+
+    @Override
+    public void setPowered(boolean powered) {
+        this.isPowered = powered;
+        updateAnimation();
     }
 }

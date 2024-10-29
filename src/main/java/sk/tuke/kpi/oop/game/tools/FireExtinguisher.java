@@ -1,28 +1,22 @@
 package sk.tuke.kpi.oop.game.tools;
 import sk.tuke.kpi.gamelib.graphics.Animation;
+import sk.tuke.kpi.oop.game.Reactor;
 
-public class FireExtinguisher extends BreakableTool {
+public class FireExtinguisher extends BreakableTool<Reactor> {
     //private int uses;
 
     public FireExtinguisher(){
-        setRemainingUses(1);
+        super(1);
+        // setRemainingUses(1);
         setAnimation(new Animation("sprites/extinguisher.png"));
+    }
+
+    @Override
+    public void useWith(Reactor reactor) {
+        if(reactor==null) return;
+        if(reactor.extinguish()){
+            super.use();
+        }
     }
 }
-    /*public FireExtinguisher(int uses){
-        this.uses = uses;
-        setAnimation(new Animation("sprites/extinguisher.png"));
-    }
-    public int getUses(){
-        return this.uses;
-    }
-    public void use(){
-        this.uses--;
-        if(this.uses == 0){
-            if(getScene() != null) {
-                getScene().removeActor(this);
-            }
-        }
-        if(this.uses < 0) this.uses = 0;
-    }
-}*/
+
