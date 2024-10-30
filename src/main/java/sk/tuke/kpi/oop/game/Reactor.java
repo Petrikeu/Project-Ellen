@@ -146,6 +146,7 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
         if(temperature >= 6000){
             damage = 100;
             stav = false;
+            updatePower(false);
         }
         updateAnimation();
     }
