@@ -60,4 +60,8 @@ public class Light extends AbstractActor implements Switchable, EnergyConsumer{
         this.isPowered = powered;
         updateAnimation();
     }
+    public void toggle(){
+        isOn = !isOn;
+        updateAnimation();
+    }
 }

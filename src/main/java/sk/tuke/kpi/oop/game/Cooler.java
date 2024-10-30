@@ -43,7 +43,7 @@ public class Cooler extends AbstractActor implements Switchable{
         if(isOn) normalCooler.play();
         else normalCooler.pause();
     }
-    public boolean isOnCooler() {
+    public boolean coolerIsOn() {
         return isOn;
     }
     public Reactor getReactor() {

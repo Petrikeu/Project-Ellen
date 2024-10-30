@@ -17,7 +17,7 @@ public class DefectiveLight extends Light implements Repairable{
     }
     @Override
     public void updateAnimation() {
-        if(!isRepairing && Math.random() < 0.02 && isLightOn() && isLightPowered()) {
+        if(!isRepairing && Math.random() < 0.2 && isLightOn() && isLightPowered()) {
                 setAnimation(getLighton());
         } else {
                 setAnimation(getLightoff());
