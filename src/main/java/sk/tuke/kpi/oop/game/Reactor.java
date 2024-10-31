@@ -70,21 +70,10 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
         updateAnimation();
         return true;
     }
-    /*public void addLight(Light light){
-        removeLight();
-        this.light = light;
-        if(stav) this.light.setElectricityFlow(true);
-    }
-    public void removeLight(){
-        if(light == null) return;
-        this.light.setElectricityFlow(false);
-        this.light = null;
-    }*/
     public void addDevice(EnergyConsumer device){
         if(device==null) return;
         devices.add(device);
         if(stav) device.setPowered(true);
-
     }
     public void removeDevice(EnergyConsumer device){
         /*if(connectedDevice==null) return;
@@ -92,7 +81,6 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
         connectedDevice = null;*/
         devices.remove(device);
         if(device!=null) device.setPowered(false);
-        //updateAnimation();
     }
     private void updatePower(boolean powerStatus){
         for(EnergyConsumer device : devices){
