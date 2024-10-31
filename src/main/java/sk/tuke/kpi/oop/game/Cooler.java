@@ -20,9 +20,8 @@ public class Cooler extends AbstractActor implements Switchable{
         normalCooler.pause();
     }
      public void coolReactor(){
-        if(reactor != null) {
-            if (getReactor().getDamage() == 100) isOn = false;
-        }
+        if(reactor != null && getReactor().getDamage() == 100) isOn = false;
+
         if(isOn && reactor != null) this.reactor.decreaseTemperature(1);
         updateAnimation();
     }

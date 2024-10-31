@@ -20,7 +20,7 @@ public class DefectiveLight extends Light implements Repairable{
         if(isRepairing){
             setAnimation(getLighton());
         }else {
-            if (Math.random() < 0.2 && isLightOn() && isLightPowered()) {
+            if (Math.random() < 0.2 && isLightPowered()) {
                 setAnimation(getLighton());
             } else {
                 setAnimation(getLightoff());
@@ -31,7 +31,7 @@ public class DefectiveLight extends Light implements Repairable{
         if(isRepairing) return false;
         isRepairing = true;
         new ActionSequence<>(
-            new Wait<>(10),
+            new Wait<>(11),
             new Invoke<>(() ->{
                 isRepairing = false;
                 updateAnimation();
