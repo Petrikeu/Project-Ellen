@@ -48,6 +48,9 @@ public class Light extends AbstractActor implements Switchable, EnergyConsumer{
     public boolean isLightOn() {
         return isOn;
     }
+    public void setOn(boolean on) {
+        isOn = on;
+    }
     public Animation getLighton() {
         return lightoOn;
     }
