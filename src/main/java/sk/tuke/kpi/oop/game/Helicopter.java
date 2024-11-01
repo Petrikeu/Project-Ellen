@@ -32,7 +32,7 @@ public class Helicopter extends AbstractActor {
         int heliX = getPosX();
         int heliY = getPosY();
         int speed = 2;
-        int energy = player.getEnergy();
+        //int energy = player.getEnergy();
 
         if (heliX < playerX) {
             setPosition(heliX + speed, heliY);
@@ -45,7 +45,7 @@ public class Helicopter extends AbstractActor {
             setPosition(heliX, heliY - speed);
         }
         if (intersects(player)) {
-            player.setEnergy(energy--);
+            player.setEnergy(1);
         }
     }
 }

@@ -6,13 +6,13 @@ import sk.tuke.kpi.gamelib.actions.When;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
-public class Timebomb extends AbstractActor {
+public class TimeBomb extends AbstractActor {
     private boolean isActivated;
     private float detTime;
     private Animation explosion;
     private Animation activated;
 
-    public Timebomb(float time){
+    public TimeBomb(float time){
         this.detTime = time;
         this.isActivated = false;
         Animation deactivated = new Animation("sprites/bomb.png");
