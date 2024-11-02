@@ -22,8 +22,6 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
     private Animation reactorNormal;
     private Animation reactor_extinguished;
 
-    //private EnergyConsumer connectedDevice;
-
     @Override
     public void addedToScene(@NotNull Scene scene) {
         super.addedToScene(scene); //super ma referenciu rodica
@@ -76,9 +74,6 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
         if(stav) device.setPowered(true);
     }
     public void removeDevice(EnergyConsumer device){
-        /*if(connectedDevice==null) return;
-        connectedDevice.setPowered(false);
-        connectedDevice = null;*/
         devices.remove(device);
         if(device!=null) device.setPowered(false);
     }
