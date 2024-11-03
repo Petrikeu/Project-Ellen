@@ -27,10 +27,10 @@ public class Teleport extends AbstractActor {
     }
     public void checkingPlayer() {
         Scene scene = getScene();
+        if(scene==null) return;
         Player player = scene.getFirstActorByType(Player.class);
-        if (player != null) {
-            new Loop<>(new Invoke<>(() -> teleportPlayer(player))).scheduleFor(this);
-        }
+        if(player==null) return;
+        teleportPlayer(player);
     }
 
     @Override
