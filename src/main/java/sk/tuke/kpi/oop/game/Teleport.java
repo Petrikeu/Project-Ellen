@@ -11,58 +11,63 @@ import sk.tuke.kpi.gamelib.graphics.Animation;
 
 public class Teleport extends AbstractActor {
     private Teleport destination;
-    private boolean isOnTp;
     private boolean recentlyTeleported;
-    Disposable CheckingPlayer;
 
-
-    public Teleport(Teleport destination){
+    public Teleport(Teleport destination) {
         this.destination = destination;
         setAnimation(new Animation("sprites/lift.png", 48, 48));
-        isOnTp = false;
         recentlyTeleported = false;
     }
-    public void setDestination(Teleport destinationTeleport){
-        if(destination != this) this.destination = destination;
+
+    public void setDestination(Teleport destinationTeleport) {
+        if (destinationTeleport != null && destinationTeleport != this) this.destination = destinationTeleport;
     }
-    public Teleport getDestination(){
+    public Teleport getDestination() {
         return destination;
     }
-    public void checkingPlayer(){
+    public void checkingPlayer() {
         Scene scene = getScene();
         Player player = scene.getFirstActorByType(Player.class);
         if (player != null) {
             new Loop<>(new Invoke<>(() -> teleportPlayer(player))).scheduleFor(this);
         }
     }
+
     @Override
     public void addedToScene(@NotNull Scene scene) {
         super.addedToScene(scene);
-        CheckingPlayer = new Loop<>(new Invoke<>(this::checkingPlayer)).scheduleFor(this);
+        Disposable checkingPlayer = new Loop<>(new Invoke<>(this::checkingPlayer)).scheduleFor(this);
+        checkingPlayer.hashCode();
     }
-    public void teleportPlayer(Player player){
-        if(player==null || destination==null) return;
-        if(intersects(player)){
-            if(!recentlyTeleported) isOnTp = true;
-            if(recentlyTeleported) recentlyTeleported = false;
-            else recentlyTeleported = true;
-        } else {
-            isOnTp = false;
+
+    private boolean isPlayerCenterOnTp(Player player) {
+        int playerCenterX = player.getPosX() + player.getWidth() / 2;
+        int playerCenterY = player.getPosY() + player.getHeight() / 2;
+
+        int teleportLeftX = getPosX();
+        int teleportRightX = getPosX() + getWidth();
+        int teleportTopY = getPosY();
+        int teleportBottomY = getPosY() + getHeight();
+
+        return playerCenterX >= teleportLeftX && playerCenterX <= teleportRightX && playerCenterY >= teleportTopY && playerCenterY <= teleportBottomY;
+    }
+
+    public void teleportPlayer(Player player) {
+        if (player == null || destination == null) return;
+
+        boolean playerIsOnTp = isPlayerCenterOnTp(player);
+        boolean playerIsOnDestination = destination.isPlayerCenterOnTp(player);
+
+        if (!playerIsOnTp) {
             recentlyTeleported = false;
         }
-        /*if(destination.intersects(player)) destination.isOnTp = true;
-        else destination.isOnTp = false;*/
-
-        if(isOnTp && !destination.isOnTp && !recentlyTeleported) {
+        if (playerIsOnTp && !playerIsOnDestination && !recentlyTeleported) {
             int X = destination.getPosX() + destination.getWidth() / 2 - player.getWidth() / 2;
             int Y = destination.getPosY() + destination.getHeight() / 2 - player.getHeight() / 2;
 
             player.setPosition(X, Y);
             recentlyTeleported = true;
-            destination.setOnTp(true);
+            destination.recentlyTeleported = true;
         }
-    }
-    private void setOnTp(boolean isOnTp){
-        this.isOnTp = isOnTp;
     }
 }
