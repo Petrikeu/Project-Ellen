@@ -23,6 +23,9 @@ public class TimeBomb extends AbstractActor {
     public boolean isActivated(){
         return isActivated;
     }
+    /*public boolean getIsActivated(){
+        return isActivated;
+    }*/
     public void activate(){
         if(isActivated) return;
         isActivated = true;
@@ -33,7 +36,7 @@ public class TimeBomb extends AbstractActor {
             new Invoke<>(this::detonate)
         ).scheduleFor(this);
     }
-    private void detonate(){
+    public void detonate(){
         //if(isActivated) {
             setAnimation(explosion);
             new When<>(
