@@ -4,7 +4,12 @@ public enum Direction {
     NORTH(0, 1),
     EAST(1, 0),
     SOUTH(0, -1),
-    WEST(-1, 0);
+    WEST(-1, 0),
+    NORTHEAST(1, 1),
+    NORTHWEST(-1, 1),
+    SOUTHWEST(-1, -1),
+    SOUTHEAST(1, -1),
+    NONE(0, 0);
 
     private final int dx;
     private final int dy;
@@ -33,5 +38,14 @@ public enum Direction {
             default:
                 return -1;
         }
+    }
+    public Direction combine(Direction other){
+        if(this==other) return this;
+        for(Direction direction : Direction.values()){
+            if((direction.dx==this.dx + other.dx) && (direction.dy==this.dy + other.dy)){
+                return direction;
+            }
+        }
+        return NONE;
     }
 }
