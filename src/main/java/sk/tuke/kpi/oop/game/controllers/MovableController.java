@@ -62,8 +62,6 @@ public class MovableController implements KeyboardListener {
                     directionStack.push(keyDirectionMap.get(key));
                 }
             }
-
-
         }
     }
 
