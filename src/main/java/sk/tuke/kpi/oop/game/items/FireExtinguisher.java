@@ -1,13 +1,11 @@
-package sk.tuke.kpi.oop.game.tools;
+package sk.tuke.kpi.oop.game.items;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Reactor;
 
-public class FireExtinguisher extends BreakableTool<Reactor> {
-    //private int uses;
+public class FireExtinguisher extends BreakableTool<Reactor> implements Collectible{
 
     public FireExtinguisher(){
         super(1);
-        // setRemainingUses(1);
         setAnimation(new Animation("sprites/extinguisher.png"));
     }
 

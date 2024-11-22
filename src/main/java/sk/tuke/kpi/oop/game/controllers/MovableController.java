@@ -10,11 +10,9 @@ import sk.tuke.kpi.oop.game.actions.Move;
 import java.util.*;
 
 public class MovableController implements KeyboardListener {
-
     private Movable player;
     private Move<Movable> move;
     private Map<Input.Key, Direction> keyDirectionMap;
-
     private Stack<Input.Key> keyStack;
 
     public MovableController(Movable player){
