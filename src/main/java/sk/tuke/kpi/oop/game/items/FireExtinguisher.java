@@ -16,5 +16,10 @@ public class FireExtinguisher extends BreakableTool<Reactor> implements Collecti
             super.use();
         }
     }
+
+    @Override
+    public Class<Reactor> getUsingActorClass() {
+        return Reactor.class;
+    }
 }
 

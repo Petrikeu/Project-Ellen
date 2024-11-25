@@ -1,12 +1,20 @@
 package sk.tuke.kpi.oop.game.controllers;
 
 import org.jetbrains.annotations.NotNull;
+import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.Input;
 import sk.tuke.kpi.gamelib.KeyboardListener;
 import sk.tuke.kpi.oop.game.Keeper;
+import sk.tuke.kpi.oop.game.Repairable;
 import sk.tuke.kpi.oop.game.actions.Drop;
 import sk.tuke.kpi.oop.game.actions.Shift;
 import sk.tuke.kpi.oop.game.actions.Take;
+import sk.tuke.kpi.oop.game.actions.Use;
+import sk.tuke.kpi.oop.game.items.AccessCard;
+import sk.tuke.kpi.oop.game.items.Collectible;
+import sk.tuke.kpi.oop.game.items.Hammer;
+import sk.tuke.kpi.oop.game.items.Usable;
+import sk.tuke.kpi.oop.game.openables.LockedDoor;
 
 public class KeeperController implements KeyboardListener {
     private Keeper keeper;
@@ -19,5 +27,46 @@ public class KeeperController implements KeyboardListener {
         if(key == Input.Key.ENTER) new Take<>().scheduleFor(keeper);
         if(key == Input.Key.BACKSPACE) new Drop<>().scheduleFor(keeper);
         if(key == Input.Key.S) new Shift<>().scheduleFor(keeper);
+        if(key == Input.Key.U){
+            keeper.getScene().getActors().stream()
+                .filter(actor -> actor instanceof Usable<?> && keeper.intersects(actor))
+                .findFirst()
+                .ifPresent(actor -> new Use<>((Usable<?>) actor).scheduleForIntersectingWith(keeper));
+        }
+        if(key == Input.Key.B){
+            if(keeper.getBackpack().peek() instanceof Usable){
+                Usable<?> usable = (Usable<?>) keeper.getBackpack().peek();
+                //Access card
+                if(usable instanceof AccessCard){
+                    boolean doorFound = false;
+                    for(Actor actor : keeper.getScene().getActors()){
+                        if(actor instanceof LockedDoor && keeper.intersects(actor)){
+                            System.out.println("ODOMYKAM");
+                            new Use<>(usable).scheduleForIntersectingWith(keeper);
+                            keeper.getBackpack().remove((Collectible) usable);
+                            doorFound = true;
+                            break;
+                        }
+                    }
+                    if(!doorFound) System.out.println("NEEEEEODOMYKAM");
+
+                }else if(usable instanceof Hammer) {
+                    boolean repairableFound = false;
+                    for (Actor actor : keeper.getScene().getActors()) {
+                        if (actor instanceof Repairable && keeper.intersects(actor)) {
+                            System.out.println("OPRAVUJEM");
+                            new Use<>(usable).scheduleForIntersectingWith(keeper);
+                            keeper.getBackpack().remove((Collectible) usable);
+                            repairableFound = true;
+                            break;
+                        }
+                    }
+                    if(!repairableFound) System.out.println("NEOPRAVUJEEEEEM");
+                }else{
+                    new Use<>(usable).scheduleForIntersectingWith(keeper);
+                    keeper.getBackpack().remove((Collectible) usable);
+                }
+            }
+        }
     }
 }

@@ -16,4 +16,9 @@ public class Wrench extends BreakableTool<DefectiveLight> implements Collectible
             super.use();
         }
     }
+
+    @Override
+    public Class<DefectiveLight> getUsingActorClass() {
+        return DefectiveLight.class;
+    }
 }

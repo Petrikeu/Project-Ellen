@@ -3,6 +3,8 @@ package sk.tuke.kpi.oop.game.controllers;
 import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Input;
 import sk.tuke.kpi.gamelib.KeyboardListener;
+import sk.tuke.kpi.gamelib.Scene;
+import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.actions.Move;
@@ -10,13 +12,15 @@ import sk.tuke.kpi.oop.game.actions.Move;
 import java.util.*;
 
 public class MovableController implements KeyboardListener {
-    private Movable player;
+    private Movable ripley;
     private Move<Movable> move;
     private Map<Input.Key, Direction> keyDirectionMap;
     private Stack<Input.Key> keyStack;
+    private Animation frontAnimation;
+    private Animation downAnimaton;
 
     public MovableController(Movable player){
-        this.player = player;
+        this.ripley = player;
         this.keyStack = new Stack<>();
 
         keyDirectionMap = Map.ofEntries(
@@ -34,19 +38,29 @@ public class MovableController implements KeyboardListener {
                 move = null;
             }
             if(keyStack.isEmpty()) {
-                if (!keyStack.contains(key)) {
-                    keyStack.add(key);
-                }
+                keyStack.add(key);
                 Direction direction = keyDirectionMap.get(key);
                 move = new Move<>(direction, Float.MAX_VALUE);
-                move.scheduleFor(player);
+                move.scheduleFor(ripley);
+                ripley.startedMoving(direction);
             } else{
                 Direction direction = keyDirectionMap.get(key);
+                //
+                /*Scene scene = ripley.getScene();
+                assert scene != null;*/
+                /*int newX = ripley.getPosX() + direction.getDx() * ripley.getSpeed();
+                int newY = ripley.getPosY() + direction.getDy() * ripley.getSpeed();
+                if(scene.getMap().intersectsWithWall(ripley)){
+                    System.out.println("WOWOWOWO");
+                    return;
+                }*/
+                //
                 //zyskanie directionu zo setu
                 Direction secondDirection = keyDirectionMap.get(keyStack.peek());
                 Direction diagonalDirection = direction.combine(secondDirection);
+                //if(scene.getMap().intersectsWithWall(ripley)) diagonalDirection = secondDirection;
                 move = new Move<>(diagonalDirection, Float.MAX_VALUE);
-                move.scheduleFor(player);
+                move.scheduleFor(ripley);
                 if (!keyStack.contains(key)) {
                     keyStack.add(key);
                 }
@@ -65,7 +79,7 @@ public class MovableController implements KeyboardListener {
                 Input.Key key2 = keyStack.peek();
                 Direction direction = keyDirectionMap.get(key2);
                 move = new Move<>(direction, Float.MAX_VALUE);
-                move.scheduleFor(player);
+                move.scheduleFor(ripley);
             }
         }
     }

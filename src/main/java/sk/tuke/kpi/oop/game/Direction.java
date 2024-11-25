@@ -28,13 +28,21 @@ public enum Direction {
     public float getAngle(){
         switch(this) {
             case EAST:
-                return 0f;
-            case NORTH:
-                return 90f;
-            case WEST:
-                return 180f;
-            case SOUTH:
                 return 270f;
+            case NORTH:
+                return 0f;
+            case WEST:
+                return 90f;
+            case SOUTH:
+                return 180f;
+            case NORTHEAST:
+                return 315f;
+            case NORTHWEST:
+                return 45f;
+            case SOUTHWEST:
+                return 135f;
+            case SOUTHEAST:
+                return 225f;
             default:
                 return -1;
         }

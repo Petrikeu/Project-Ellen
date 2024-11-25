@@ -53,6 +53,7 @@ public class Backpack implements ActorContainer<Collectible> {
     }
     @Override
     public @Nullable Collectible peek() {
+        if(packback.isEmpty()) return null;
         return packback.peek();
     }
     @Override

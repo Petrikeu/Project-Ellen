@@ -5,8 +5,10 @@ import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.actions.Action;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Movable;
+import sk.tuke.kpi.oop.game.characters.Ripley;
 import sk.tuke.kpi.oop.game.items.Ammo;
 import sk.tuke.kpi.oop.game.items.Energy;
+import sk.tuke.kpi.gamelib.Scene;
 
 public class Move<T extends Movable> implements Action<T> {
     private T actor;
@@ -45,6 +47,9 @@ public class Move<T extends Movable> implements Action<T> {
         if(isDone()) return;
         if(!isStarted){
             actor.startedMoving(direction);
+            if(getActor() instanceof Ripley){
+
+            }
             isStarted = true;
         }
         totalTime += deltaTime;
@@ -54,15 +59,26 @@ public class Move<T extends Movable> implements Action<T> {
         }
         int dx = direction.getDx()*actor.getSpeed();
         int dy = direction.getDy()* actor.getSpeed();
-        actor.setPosition(actor.getPosX()+dx, actor.getPosY()+dy);
+
+        int originalX = actor.getPosX();
+        int originalY = actor.getPosY();
+
+        //walls, teraz sa neda stlacit 2 naraz pri stene
+        Scene scene = actor.getScene();
+        assert scene != null;
+        actor.setPosition(actor.getPosX() + dx, actor.getPosY() + dy);
+         if(scene.getMap().intersectsWithWall(actor)){
+            actor.setPosition(originalX, originalY);
+        }
+
         for(Actor otherActor : actor.getScene().getActors()){
             if(otherActor instanceof Energy && actor.intersects(otherActor)){
                 Energy energy = (Energy) otherActor;
-                new Use<>(energy).scheduleFor(actor);
+                new Use<>(energy).scheduleFor((Ripley) actor);
             }
             if(otherActor instanceof Ammo && actor.intersects(otherActor)){
                 Ammo ammo = (Ammo) otherActor;
-                new Use<>(ammo).scheduleFor(actor);
+                new Use<>(ammo).scheduleFor((Ripley) actor);
             }
         }
     }
