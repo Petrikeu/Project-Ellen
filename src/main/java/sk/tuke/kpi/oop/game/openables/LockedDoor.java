@@ -2,8 +2,8 @@ package sk.tuke.kpi.oop.game.openables;
 
 public class LockedDoor extends Door {
     private boolean isLockedDoor;
-    public LockedDoor(){
-        super();
+    public LockedDoor(Orientation orientation){
+        super(orientation);
         isLockedDoor = true;
         updateAnimation();
     }

@@ -8,6 +8,7 @@ import sk.tuke.kpi.oop.game.Ventilator;
 import sk.tuke.kpi.oop.game.characters.Ripley;
 import sk.tuke.kpi.oop.game.items.AccessCard;
 import sk.tuke.kpi.oop.game.items.Energy;
+import sk.tuke.kpi.oop.game.openables.Door;
 import sk.tuke.kpi.oop.game.openables.LockedDoor;
 
 public class MissionImpossible implements SceneListener {
@@ -25,7 +26,7 @@ public class MissionImpossible implements SceneListener {
                 case "access card":
                     return new AccessCard();
                 case "door":
-                    return new LockedDoor();
+                    return new LockedDoor(Door.Orientation.VERTICAL);
                 case "locker":
                     return new Locker();
                 case "ventilator":

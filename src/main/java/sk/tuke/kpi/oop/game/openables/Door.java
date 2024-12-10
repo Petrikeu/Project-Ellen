@@ -10,13 +10,32 @@ import sk.tuke.kpi.oop.game.items.Usable;
 public class Door extends AbstractActor implements Openable, Usable<Ripley> {
     private boolean isOpened;
     private Animation doorAnimation;
+    private boolean isHorizontal;
+    private Orientation orientation;
 
-    public Door(){
+    public Door(Orientation orientation){
         isOpened = false;
-        doorAnimation = new Animation("sprites/vdoor.png", 16, 32, 0.1f);
+        this.orientation = orientation;
+        if(orientation==Orientation.VERTICAL) {
+            isHorizontal = false;
+            doorAnimation = new Animation("sprites/vdoor.png", 16, 32, 0.1f);
+        }else if(orientation==Orientation.HORIZONTAL){
+            isHorizontal = true;
+            doorAnimation = new Animation("sprites/hdoor.png", 32, 16, 0.1f);
+        }
         setAnimation(doorAnimation);
-        //close();
         updateAnimation();
+    }
+    public Door(String name, Orientation orientation){
+        super(name);
+        this.orientation = orientation;
+    }
+    public Orientation getOrientation(){
+        return orientation;
+    }
+    public enum Orientation{
+        HORIZONTAL,
+        VERTICAL;
     }
     @Override
     public void useWith(Ripley actor) {
@@ -36,8 +55,10 @@ public class Door extends AbstractActor implements Openable, Usable<Ripley> {
         isOpened = true;
         int firstX = getPosX()/16;
         int firstY = getPosY()/16;
-        int secondX = getPosX()/16;
-        int secondY = getPosY()/16+1;
+        //int secondX = getPosX()/16;
+        //int secondY = getPosY()/16+1;
+        int secondX = isHorizontal ? getPosX()/16+1 : getPosX()/16;
+        int secondY = isHorizontal ? getPosY()/16 : getPosY()/16+1;
         getScene().getMap().getTile(firstX, firstY).setType(MapTile.Type.CLEAR);
         getScene().getMap().getTile(secondX, secondY).setType(MapTile.Type.CLEAR);
         updateAnimation();
@@ -48,8 +69,10 @@ public class Door extends AbstractActor implements Openable, Usable<Ripley> {
         isOpened = false;
         int firstX = getPosX()/16;
         int firstY = getPosY()/16;
-        int secondX = getPosX()/16;
-        int secondY = getPosY()/16+1;
+        //int secondX = getPosX()/16;
+        //int secondY = getPosY()/16+1;
+        int secondX = isHorizontal ? getPosX()/16+1 : getPosX()/16;
+        int secondY = isHorizontal ? getPosY()/16 : getPosY()/16+1;
         getScene().getMap().getTile(firstX, firstY).setType(MapTile.Type.WALL);
         getScene().getMap().getTile(secondX, secondY).setType(MapTile.Type.WALL);
         updateAnimation();

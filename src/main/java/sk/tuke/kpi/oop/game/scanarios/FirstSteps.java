@@ -10,7 +10,9 @@ import sk.tuke.kpi.oop.game.Ventilator;
 import sk.tuke.kpi.oop.game.characters.Ripley;
 import sk.tuke.kpi.oop.game.controllers.KeeperController;
 import sk.tuke.kpi.oop.game.controllers.MovableController;
+import sk.tuke.kpi.oop.game.controllers.ShooterController;
 import sk.tuke.kpi.oop.game.items.*;
+import sk.tuke.kpi.oop.game.openables.Door;
 import sk.tuke.kpi.oop.game.openables.LockedDoor;
 
 import static sk.tuke.kpi.oop.game.openables.Door.DOOR_OPENED;
@@ -29,6 +31,8 @@ public class FirstSteps implements SceneListener {
         }
         MovableController movableController = new MovableController(ripley);
         KeeperController keepercontroller = new KeeperController(ripley);
+        ShooterController shooterController = new ShooterController(ripley);
+        scene.getInput().registerListener(shooterController);
 
         Backpack backpack = ripley.getBackpack();
         /*if(backpack!=null){
@@ -37,27 +41,35 @@ public class FirstSteps implements SceneListener {
             }
         }*/
         scene.getGame().pushActorContainer(backpack);
-        //zamykanie dveri
-        for(Actor otherActor : scene.getActors()){
-            if(otherActor instanceof LockedDoor) ((LockedDoor) otherActor).lock();
-        }
 
-        scene.getMessageBus().subscribe(DOOR_OPENED, door ->{
+        //ripley.setFirearm(ripley.getFirearm());
+
+        //zamykanie dveri
+        /*for(Actor otherActor : scene.getActors()){
+            if(otherActor instanceof LockedDoor) ((LockedDoor) otherActor).lock();
+        }*/
+        /*for(Actor otherActor : scene.getActors()){
+            if(otherActor instanceof Door) ((Door) otherActor).close();
+        }*/
+
+        //ked otvori dvere, zacnu jej uberat hp
+        /*scene.getMessageBus().subscribe(DOOR_OPENED, door ->{
             if (door==null) return;
             energyDecreaseLoop = new Loop<>(
                 new ActionSequence<>(
                     new Invoke<Ripley>(() ->{
-                        if (ripley.getEnergy()>0){
-                            ripley.decreaseEnergy(1);
+                        if (ripley.getHealth().getValue()>0){
+                            ripley.decreaseHealth(1);
                         }
                     }),
                     new Wait<>(1)
                 )
             ).scheduleFor(ripley);
-        });
+        });*/
 
         Disposable movableListener = scene.getInput().registerListener(movableController);
         Disposable keeperListener = scene.getInput().registerListener(keepercontroller);
+        //Disposable shooterListener = scene.getInput().registerListener(shooterController);
 
         scene.follow(ripley);
 

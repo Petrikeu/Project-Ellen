@@ -8,17 +8,20 @@ import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Keeper;
 import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.items.Backpack;
+import sk.tuke.kpi.oop.game.weapons.Firearm;
+import sk.tuke.kpi.oop.game.weapons.Gun;
 
-public class Ripley extends AbstractActor implements Movable, Keeper {
-    private int energy = 99;
-    public int speed = 1;
-    private int ammo = 490;
+public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Armed {
+    private int speed = 2;
     private final Backpack backpack;
+    private final Health health;
     private Animation movingAnimation;
-    //private Animation notMovingAnimation;
     private boolean isMoving;
     private Animation dieAnimation;
     public static final Topic<Ripley> RIPLEY_DIED = Topic.create("RIPLEY_DIED", Ripley.class);
+    public int actualHealth;
+    private Firearm weapon;
+    private Direction direction;
 
     public Ripley() {
         super("ellen");
@@ -28,24 +31,28 @@ public class Ripley extends AbstractActor implements Movable, Keeper {
         dieAnimation = new Animation("sprites/player_die.png", 32,32,0.1f);
         this.backpack = new Backpack("HUHUHUHUHUH", 10);
         isMoving = false;
+        this.actualHealth = 44;
+        health = new Health(actualHealth, 100);
+        health.onFatigued(() -> {
+            if(getScene()!=null){
+                getScene().getMessageBus().publish(Ripley.RIPLEY_DIED, this);
+                getScene().cancelActions(this);
+            }
+        });
+        weapon = new Gun(100, 100);
+        weapon.setOwner(this);
+
         checkEnergy();
     }
     @Override
     public int getSpeed() {
         return speed;
     }
-    public int getEnergy(){
-        return energy;
-    }
-    public void setEnergy(int energy) {
-        this.energy = energy;
-        checkEnergy();
-    }
     public void setAmmo(int ammo){
-        this.ammo = ammo;
+        weapon.setAmmo(ammo);
     }
     public int getAmmo(){
-        return ammo;
+        return weapon.getAmmo();
     }
     @Override
     public Backpack getBackpack() {
@@ -54,17 +61,17 @@ public class Ripley extends AbstractActor implements Movable, Keeper {
     public void showRipleyState(){
         int windowHeight = getScene().getGame().getWindowSetup().getHeight();
         int yTextPos = windowHeight - GameApplication.STATUS_LINE_OFFSET;
-        getScene().getGame().getOverlay().drawText("Energy: " + energy, 120, yTextPos);
-        getScene().getGame().getOverlay().drawText("Ammo: " + ammo, 250, yTextPos);
+        getScene().getGame().getOverlay().drawText("Health: " + this.getHealth().getValue(), 120, yTextPos);
+        getScene().getGame().getOverlay().drawText("Ammo: " + this.weapon.getAmmo(), 250, yTextPos);
         checkEnergy();
     }
-    public void decreaseEnergy(int decrement){
+    public void decreaseHealth(int decrement){
         if(decrement<0) return;
-        energy = energy-decrement;
+        actualHealth = actualHealth-decrement;
     }
     public void checkEnergy(){
-        if(energy<=0){
-            energy = 0;
+        if(actualHealth<=0){
+            actualHealth = 0;
             if (getAnimation() != dieAnimation){
                 setAnimation(dieAnimation);
                 dieAnimation.setPlayMode(Animation.PlayMode.ONCE);
@@ -78,8 +85,8 @@ public class Ripley extends AbstractActor implements Movable, Keeper {
     public void startedMoving(Direction direction){
         if(!isMoving){
             getAnimation().play();
-            getAnimation().setRotation(direction.getAngle());
             isMoving = true;
+            this.direction = direction;
         }
     }
     public void stoppedMoving(){
@@ -87,5 +94,20 @@ public class Ripley extends AbstractActor implements Movable, Keeper {
             getAnimation().stop();
             isMoving = false;
         }
+    }
+    @Override
+    public Health getHealth() {
+        return this.health;
+    }
+    @Override
+    public Firearm getFirearm() {
+        return this.weapon;
+    }
+    @Override
+    public void setFirearm(Firearm weapon) {
+        this.weapon = weapon;
+    }
+    public Direction getDirection(){
+        return direction;
     }
 }

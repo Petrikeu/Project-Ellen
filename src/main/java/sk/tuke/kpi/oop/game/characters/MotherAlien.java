@@ -1,0 +1,19 @@
+package sk.tuke.kpi.oop.game.characters;
+
+import sk.tuke.kpi.gamelib.graphics.Animation;
+import sk.tuke.kpi.oop.game.Behaviours.Behaviour;
+
+public class MotherAlien extends Alien {
+    private int actualHealth;
+    private Health health;
+    private Behaviour<? super Alien> behaviour;
+
+    public MotherAlien(Behaviour<? super Alien> behaviour){
+        super(behaviour);
+        setAnimation(new Animation("sprites/mother.png", 112, 162, 0.2f));
+        getAnimation().stop();
+        actualHealth = 200;
+        health = new Health(actualHealth, 200);
+        this.behaviour = behaviour;
+    }
+}
