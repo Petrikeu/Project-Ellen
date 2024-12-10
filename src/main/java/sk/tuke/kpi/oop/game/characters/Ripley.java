@@ -11,6 +11,7 @@ import sk.tuke.kpi.oop.game.items.Backpack;
 import sk.tuke.kpi.oop.game.weapons.Firearm;
 import sk.tuke.kpi.oop.game.weapons.Gun;
 
+
 public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Armed {
     private int speed = 2;
     private final Backpack backpack;
