@@ -74,14 +74,25 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
                     for(Actor otherActor : scene.getActors()){
                         if(otherActor instanceof Alive && !(otherActor instanceof Enemy)){
                             if(otherActor.intersects(this)){
-                                ((Alive) otherActor).getHealth().drain(1);
+                                if(this instanceof MotherAlien) {
+                                    ((Alive) otherActor).getHealth().drain(20);
+                                }else {
+                                    ((Alive) otherActor).getHealth().drain(1);
+                                }
                                 System.out.println("AU!"+ ((Alive) otherActor).getHealth().getValue());
                             }
+
                         }
                     }
                 }),
                 new Wait<>(1)
             )
         ).scheduleFor(this);
+    }
+    public void checkHealth(){
+        if(health.getValue()<=0){
+            health.setActualHealth(0);
+            getScene().removeActor(this);
+        }
     }
 }

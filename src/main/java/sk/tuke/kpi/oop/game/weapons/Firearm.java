@@ -1,8 +1,4 @@
 package sk.tuke.kpi.oop.game.weapons;
-
-import sk.tuke.kpi.gamelib.Actor;
-import sk.tuke.kpi.oop.game.Direction;
-import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.characters.Armed;
 
 public abstract class Firearm {
@@ -43,8 +39,6 @@ public abstract class Firearm {
         }
         if(actualAmmo>0) actualAmmo--;
         bullet = createBullet();
-        System.out.println("CREATED BULLET: "+bullet);
-        System.out.println("OWNER: "+owner);
         owner.getScene().addActor(bullet, owner.getPosX(), owner.getPosY());
         if(owner != null){
             bullet.startedMoving(owner.getDirection());

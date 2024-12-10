@@ -22,7 +22,7 @@ public class Observing<A extends Actor, T> implements Behaviour<A> {
         if(actor.getScene()==null) return;
 
         actor.getScene().getMessageBus().subscribe(topic, message -> {
-            System.out.println("Message received: " + message);
+            //System.out.println("Message received: " + message);
             if(!activated && predicate.test(message)){
                 activated = true;
                 delegate.setUp(actor);
