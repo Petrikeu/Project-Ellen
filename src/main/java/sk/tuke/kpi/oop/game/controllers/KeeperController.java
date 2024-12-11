@@ -1,6 +1,5 @@
 package sk.tuke.kpi.oop.game.controllers;
 
-import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.Input;
 import sk.tuke.kpi.gamelib.KeyboardListener;
@@ -35,8 +34,8 @@ public class KeeperController implements KeyboardListener {
                 .findFirst()
                 .ifPresent(actor -> new Use<>((Usable<?>) actor).scheduleForIntersectingWith(keeper));
         }
-        if (key == Input.Key.B) {
-            if (keeper.getBackpack().peek() instanceof Usable) {
+        if (key == Input.Key.B && keeper.getBackpack().peek() instanceof Usable) {
+            //if (keeper.getBackpack().peek() instanceof Usable) {
                 Usable<?> usable = (Usable<?>) keeper.getBackpack().peek();
                 //Access card
                 if (usable instanceof AccessCard) {
@@ -68,7 +67,7 @@ public class KeeperController implements KeyboardListener {
                     new Use<>(usable).scheduleForIntersectingWith(keeper);
                     keeper.getBackpack().remove((Collectible) usable);
                 }
-            }
+            //}
         }
     }
 }
