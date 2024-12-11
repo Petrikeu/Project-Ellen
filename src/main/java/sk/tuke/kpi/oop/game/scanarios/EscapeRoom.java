@@ -2,8 +2,8 @@ package sk.tuke.kpi.oop.game.scanarios;
 
 import org.jetbrains.annotations.Nullable;
 import sk.tuke.kpi.gamelib.*;
-import sk.tuke.kpi.oop.game.Behaviours.Observing;
-import sk.tuke.kpi.oop.game.Behaviours.RandomlyMoving;
+import sk.tuke.kpi.oop.game.behaviours.Observing;
+import sk.tuke.kpi.oop.game.behaviours.RandomlyMoving;
 import sk.tuke.kpi.oop.game.characters.Alien;
 import sk.tuke.kpi.oop.game.characters.MotherAlien;
 import sk.tuke.kpi.oop.game.characters.Ripley;
@@ -18,7 +18,7 @@ public class EscapeRoom implements SceneListener {
     public static class Factory implements ActorFactory {
         @Override
         public @Nullable Actor create(@Nullable String type, @Nullable String name) {
-            if(name==null) return null;
+            if (name == null) return null;
             switch(name){
                 case "ellen":
                     return new Ripley();

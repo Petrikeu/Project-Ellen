@@ -6,6 +6,7 @@ public class Health {
     private int actualHealth;
     private int maxHealth;
     private Stack<FatigueEffect> effects;
+    private boolean fatigued;
 
     public Health(int actualHealth, int maxHealth) {
         this.actualHealth = actualHealth;
@@ -28,22 +29,22 @@ public class Health {
     public void restore(){
         actualHealth = maxHealth;
     }
+
     public void drain(int amount){
-        if(actualHealth - amount <= 0){
-            System.out.println("ZOMREL SI");
-            actualHealth = 0;
-            if(effects==null) return;
-            for(FatigueEffect otherEffect : effects){
+        if(actualHealth<=0) return;
+        actualHealth -= amount;
+        if(effects==null) return;
+        if(actualHealth<=0 && !fatigued){
+            fatigued = true;
+            for (FatigueEffect otherEffect : effects){
                 otherEffect.apply();
                 //MOZNO TREBA ODSTRANIT AJ ZO STACKU
             }
-            return;
         }
-        actualHealth -= amount;
     }
     public void exhaust(){
-        actualHealth = 0;
-        drain(100); //ODPOCITAT MAXIMUM ABY ZOMREL AJ TAK
+        if(actualHealth>0) actualHealth = 0;
+        drain(0);
     }
 
     public void setActualHealth(int actualHealth){

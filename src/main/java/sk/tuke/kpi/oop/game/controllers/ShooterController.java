@@ -12,7 +12,7 @@ public class ShooterController implements KeyboardListener {
         this.shooter = shooter;
     }
     @Override
-    public void keyPressed(Input.@NotNull Key key) {
+    public void keyPressed(Input.Key key) {
         if(shooter == null) return;
         if(key == Input.Key.SPACE){
             new Fire<>().scheduleFor(shooter);

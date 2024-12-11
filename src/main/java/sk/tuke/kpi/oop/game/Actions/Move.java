@@ -12,10 +12,6 @@ import sk.tuke.kpi.oop.game.items.Energy;
 import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.oop.game.weapons.Bullet;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Stack;
-
 public class Move<T extends Movable> implements Action<T> {
     private T actor;
     private Direction direction;
@@ -54,23 +50,25 @@ public class Move<T extends Movable> implements Action<T> {
         isNextToWall = false;
         if(isDone()) return;
         if(!isStarted){
-            actor.startedMoving(direction);
             isStarted = true;
+            if(!(actor instanceof Bullet)) {
+                actor.startedMoving(direction);
+            }
         }
         totalTime += deltaTime;
-        if(Math.abs(totalTime-duration) <1e-5){
+        if(totalTime >= duration){
             stop();
+            //VSADE KDE JE RETURN SOM DAL DONE-PODLA ARENY
+            done = true;
             return;
         }
         Scene scene = actor.getScene();
-        if(scene==null) return;
-
-        for(Actor otherActor : actor.getScene().getActors()) {
-            if(otherActor instanceof Alive &&!(otherActor instanceof Ripley) && otherActor.intersects(actor) && actor instanceof Bullet){
-                actor.getScene().removeActor(otherActor);
-            }
+        if(scene==null){
+            done = true;
+            return;
         }
-            int dx = direction.getDx()*actor.getSpeed();
+
+        int dx = direction.getDx()*actor.getSpeed();
         int dy = direction.getDy()* actor.getSpeed();
 
         int originalX = actor.getPosX();
@@ -78,6 +76,12 @@ public class Move<T extends Movable> implements Action<T> {
 
         //actor beha pri stene
         actor.setPosition(originalX + dx, originalY + dy);
+        if(scene.getMap().intersectsWithWall(actor) && actor instanceof Bullet){
+            ((Bullet) actor).collidedWithWall();
+            stop();
+            done = true;
+            return;
+        }
         if(scene.getMap().intersectsWithWall(actor)){
             actor.setPosition(originalX + dx, originalY);
             if(scene.getMap().intersectsWithWall(actor)){
@@ -88,8 +92,6 @@ public class Move<T extends Movable> implements Action<T> {
                 }
             }
         }
-        Stack<Actor> toRemove = new Stack<>();
-
         for(Actor otherActor : actor.getScene().getActors()){
             if(otherActor==null) continue;
             if(otherActor instanceof Energy && actor.intersects(otherActor) && actor instanceof Ripley){
@@ -100,17 +102,13 @@ public class Move<T extends Movable> implements Action<T> {
                 Ammo ammo = (Ammo) otherActor;
                 new Use<>(ammo).scheduleFor((Ripley) actor);
             }
-            /*if(otherActor instanceof Alive && !(otherActor instanceof Ripley) && actor instanceof Bullet && actor.intersects(otherActor)){
-                toRemove.add(otherActor);
-            }*/
-        }
-        /*for(Actor removable : toRemove){
-            if (scene.getActors().contains(removable)) {
-                //scene.removeActor(removable);
-            }else{
-                System.out.println("NIEJE CO ODSTRANIT");
+            if(otherActor instanceof Alive && !(otherActor instanceof Ripley) && actor instanceof Bullet && otherActor.intersects(actor)){
+                ((Bullet) actor).collidedWithActor();
+                stop();
+                done = true;
+                return;
             }
-        }*/
+        }
     }
     @Override
     public void reset() {

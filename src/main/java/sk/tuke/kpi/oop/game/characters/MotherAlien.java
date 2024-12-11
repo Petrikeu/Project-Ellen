@@ -1,7 +1,7 @@
 package sk.tuke.kpi.oop.game.characters;
 
 import sk.tuke.kpi.gamelib.graphics.Animation;
-import sk.tuke.kpi.oop.game.Behaviours.Behaviour;
+import sk.tuke.kpi.oop.game.behaviours.Behaviour;
 
 public class MotherAlien extends Alien {
     private int actualHealth;

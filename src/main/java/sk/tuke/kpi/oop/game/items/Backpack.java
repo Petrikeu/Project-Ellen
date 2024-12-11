@@ -60,14 +60,14 @@ public class Backpack implements ActorContainer<Collectible> {
     public void shift() {
         if(packback.isEmpty() || packback.size() == 1) return;
         List<Collectible> buffer = new ArrayList<>();
+        Collectible firstItem = packback.pop();
         while(!packback.isEmpty()){
             buffer.add(packback.pop());
         }
-        Collectible lastItem = buffer.remove(buffer.size()-1);
+        packback.push(firstItem);
         for(int i=buffer.size()-1; i>=0; i--){
             packback.push(buffer.get(i));
         }
-        packback.push(lastItem);
     }
     @Override
     public @NotNull Iterator<Collectible> iterator() {

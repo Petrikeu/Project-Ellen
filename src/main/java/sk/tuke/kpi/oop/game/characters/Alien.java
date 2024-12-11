@@ -9,7 +9,7 @@ import sk.tuke.kpi.gamelib.actions.Wait;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
-import sk.tuke.kpi.oop.game.Behaviours.Behaviour;
+import sk.tuke.kpi.oop.game.behaviours.Behaviour;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.actions.Move;
@@ -74,12 +74,12 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
                     for(Actor otherActor : scene.getActors()){
                         if(otherActor instanceof Alive && !(otherActor instanceof Enemy)){
                             if(otherActor.intersects(this)){
-                                if(this instanceof MotherAlien) {
-                                    ((Alive) otherActor).getHealth().drain(20);
-                                }else {
+                                //if(this instanceof MotherAlien) {
+                                    //((Alive) otherActor).getHealth().drain(20);
+                                //}else {
                                     ((Alive) otherActor).getHealth().drain(1);
-                                }
-                                System.out.println("AU!"+ ((Alive) otherActor).getHealth().getValue());
+                                    System.out.println("AU!"+ ((Alive) otherActor).getHealth().getValue());
+                                //}
                             }
 
                         }

@@ -41,7 +41,8 @@ public abstract class Firearm {
         bullet = createBullet();
         owner.getScene().addActor(bullet, owner.getPosX(), owner.getPosY());
         if(owner != null){
-            bullet.startedMoving(owner.getDirection());
+            //ODSTRANENE KVOLI ARENE
+            //bullet.startedMoving(owner.getDirection());
         }
         return bullet;
     }

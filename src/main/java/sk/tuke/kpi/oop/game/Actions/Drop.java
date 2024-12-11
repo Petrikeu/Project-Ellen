@@ -8,7 +8,8 @@ public class Drop <D extends Keeper> extends AbstractAction<D> {
     @Override
     public void execute(float deltaTime) {
         D keeper = getActor();
-        if(keeper==null || keeper.getBackpack()==null || keeper.getBackpack().getSize()==0){
+        if(keeper==null || keeper.getBackpack()==null){
+            // || keeper.getBackpack().getSize()==0 OPRAVENE KVOLI ARENE
             setDone(true);
             return;
         }

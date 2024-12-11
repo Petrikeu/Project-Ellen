@@ -6,10 +6,9 @@ import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.framework.actions.AbstractAction;
 import sk.tuke.kpi.oop.game.items.Usable;
 
-public class Use<U extends Usable<A>, A extends Actor> extends AbstractAction<A> {
-// public class Use<U extends Usable<A>, A extends Actor> extends AbstractAction<A> {
-    private final U usableActor;
-    public Use(U usableActor){
+public class Use<A extends Actor> extends AbstractAction<A> {
+    private final Usable<A> usableActor;
+    public Use(Usable<A> usableActor){
         this.usableActor = usableActor;
     }
 

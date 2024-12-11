@@ -1,7 +1,6 @@
 package sk.tuke.kpi.oop.game;
 
 import sk.tuke.kpi.gamelib.Actor;
-import sk.tuke.kpi.oop.game.actions.Move;
 
 public interface Movable extends Actor {
     int getSpeed();

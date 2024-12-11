@@ -27,7 +27,9 @@ public class FirstSteps implements SceneListener {
     @Override
     public void sceneInitialized(@NotNull Scene scene) {
         SceneListener.super.sceneInitialized(scene);
-        Ripley ripley = (Ripley) scene.getFirstActorByType(Ripley.class);
+        Ripley ripley = scene.getFirstActorByType(Ripley.class);
+        ripley.setAmmo(5);
+        ripley.getHealth().setActualHealth(10);
         if(ripley==null){
             System.out.println("Ripley not found in the scene.");
             return;
@@ -38,14 +40,18 @@ public class FirstSteps implements SceneListener {
         scene.getInput().registerListener(shooterController);
 
         Backpack backpack = ripley.getBackpack();
+        ripley.getBackpack().add(new Hammer());
+        ripley.getBackpack().add(new Wrench());
+        ripley.getBackpack().add(new Hammer());
+
+        ripley.getBackpack().add(new FireExtinguisher());
+
         /*if(backpack!=null){
             for(int i=0; i<backpack.getCapacity(); i++){
                 backpack.add(null);
             }
         }*/
         scene.getGame().pushActorContainer(backpack);
-
-        //ripley.setFirearm(ripley.getFirearm());
 
         //zamykanie dveri
         /*for(Actor otherActor : scene.getActors()){
@@ -56,19 +62,20 @@ public class FirstSteps implements SceneListener {
         }
 
         //ked otvori dvere, zacnu jej uberat hp
-        /*scene.getMessageBus().subscribe(DOOR_OPENED, door ->{
+        scene.getMessageBus().subscribe(DOOR_OPENED, door ->{
             if (door==null) return;
             energyDecreaseLoop = new Loop<>(
                 new ActionSequence<>(
                     new Invoke<Ripley>(() ->{
                         if (ripley.getHealth().getValue()>0){
                             ripley.decreaseHealth(1);
+                            System.out.println("HEALTH: "+ripley.getHealth().getValue());
                         }
                     }),
                     new Wait<>(1)
                 )
             ).scheduleFor(ripley);
-        });*/
+        });
 
         Disposable movableListener = scene.getInput().registerListener(movableController);
         Disposable keeperListener = scene.getInput().registerListener(keepercontroller);
@@ -76,7 +83,7 @@ public class FirstSteps implements SceneListener {
 
         scene.follow(ripley);
 
-        scene.getMessageBus().subscribe(RIPLEY_DIED, (Ripley deadRipley) ->{
+        scene.getMessageBus().subscribe(RIPLEY_DIED, deadRipley ->{
             movableListener.dispose();
             keeperListener.dispose();
         });

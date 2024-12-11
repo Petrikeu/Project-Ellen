@@ -1,6 +1,5 @@
-package sk.tuke.kpi.oop.game.Behaviours;
+package sk.tuke.kpi.oop.game.behaviours;
 
-import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.actions.ActionSequence;
 import sk.tuke.kpi.gamelib.actions.Invoke;
 import sk.tuke.kpi.gamelib.actions.Wait;

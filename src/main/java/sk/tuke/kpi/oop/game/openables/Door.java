@@ -1,5 +1,6 @@
 package sk.tuke.kpi.oop.game.openables;
 
+import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.gamelib.map.MapTile;
@@ -7,7 +8,7 @@ import sk.tuke.kpi.gamelib.messages.Topic;
 import sk.tuke.kpi.oop.game.characters.Ripley;
 import sk.tuke.kpi.oop.game.items.Usable;
 
-public class Door extends AbstractActor implements Openable, Usable<Ripley> {
+public class Door extends AbstractActor implements Openable, Usable<Actor> {
     private boolean isOpened;
     private Animation doorAnimation;
     private boolean isHorizontal;
@@ -48,7 +49,7 @@ public class Door extends AbstractActor implements Openable, Usable<Ripley> {
         VERTICAL;
     }
     @Override
-    public void useWith(Ripley actor) {
+    public void useWith(Actor actor) {
         if(isOpened){
             close();
         } else{
@@ -56,8 +57,8 @@ public class Door extends AbstractActor implements Openable, Usable<Ripley> {
         }
     }
     @Override
-    public Class<Ripley> getUsingActorClass() {
-        return Ripley.class;
+    public Class<Actor> getUsingActorClass() {
+        return Actor.class;
     }
     @Override
     public void open() {

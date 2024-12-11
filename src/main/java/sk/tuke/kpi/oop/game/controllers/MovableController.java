@@ -1,6 +1,5 @@
 package sk.tuke.kpi.oop.game.controllers;
 
-import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Input;
 import sk.tuke.kpi.gamelib.KeyboardListener;
 import sk.tuke.kpi.gamelib.Scene;
@@ -29,7 +28,7 @@ public class MovableController implements KeyboardListener {
         );
     }
     @Override
-    public void keyPressed(Input.@NotNull Key key) {
+    public void keyPressed(Input.Key key) {
         Scene scene = character.getScene();
         assert scene != null;
             if(keyDirectionMap.containsKey(key)){
@@ -64,7 +63,7 @@ public class MovableController implements KeyboardListener {
         }
     }
     @Override
-    public void keyReleased(Input.@NotNull Key key) {
+    public void keyReleased(Input.Key key) {
         if(keyDirectionMap.containsKey(key)){
             keyStack.remove(key);
             if(move!=null){
