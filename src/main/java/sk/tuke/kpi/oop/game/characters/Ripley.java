@@ -19,7 +19,7 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Arm
     private boolean isMoving;
     private Animation dieAnimation;
     public static final Topic<Ripley> RIPLEY_DIED = Topic.create("RIPLEY_DIED", Ripley.class);
-    public int actualHealth;
+    private int actualHealth;
     private Firearm weapon;
     private Direction direction;
 
