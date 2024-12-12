@@ -29,26 +29,21 @@ public class Health {
     public void restore(){
         actualHealth = maxHealth;
     }
-
     public void drain(int amount){
-        if(actualHealth<=0) return;
-        actualHealth -= amount;
+        if(amount<0) return;
+        if(actualHealth>0) actualHealth -= amount;
         if(effects==null) return;
         if(actualHealth<=0 && !fatigued){
+            actualHealth = 0;
             fatigued = true;
             for (FatigueEffect otherEffect : effects){
                 otherEffect.apply();
-                //MOZNO TREBA ODSTRANIT AJ ZO STACKU
             }
         }
     }
     public void exhaust(){
         if(actualHealth>0) actualHealth = 0;
         drain(0);
-    }
-
-    public void setActualHealth(int actualHealth){
-        this.actualHealth = actualHealth;
     }
     @FunctionalInterface
     public interface FatigueEffect{

@@ -5,7 +5,6 @@ import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.gamelib.map.MapTile;
 import sk.tuke.kpi.gamelib.messages.Topic;
-import sk.tuke.kpi.oop.game.characters.Ripley;
 import sk.tuke.kpi.oop.game.items.Usable;
 
 public class Door extends AbstractActor implements Openable, Usable<Actor> {
@@ -41,9 +40,6 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         setAnimation(doorAnimation);
         updateAnimation();
     }
-    public Orientation getOrientation(){
-        return orientation;
-    }
     public enum Orientation{
         HORIZONTAL,
         VERTICAL;
@@ -62,26 +58,45 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
     }
     @Override
     public void open() {
-        if (getScene() == null || getScene().getMap() == null) return;
+        if (getScene() == null) return;
         isOpened = true;
         int firstX = getPosX()/16;
         int firstY = getPosY()/16;
-        int secondX = isHorizontal ? getPosX()/16+1 : getPosX()/16;
+        /*int secondX = isHorizontal ? getPosX()/16+1 : getPosX()/16;
         int secondY = isHorizontal ? getPosY()/16 : getPosY()/16+1;
         getScene().getMap().getTile(firstX, firstY).setType(MapTile.Type.CLEAR);
-        getScene().getMap().getTile(secondX, secondY).setType(MapTile.Type.CLEAR);
+        getScene().getMap().getTile(secondX, secondY).setType(MapTile.Type.CLEAR);*/
+        if(isHorizontal){
+            for(int i=0; i<doorAnimation.getWidth()/16; i++){
+                getScene().getMap().getTile(firstX+i, firstY).setType(MapTile.Type.CLEAR);
+            }
+        }else{
+            for(int i=0; i<doorAnimation.getHeight()/16; i++){
+                getScene().getMap().getTile(firstX, firstY+i).setType(MapTile.Type.CLEAR);
+            }
+        }
         updateAnimation();
         getScene().getMessageBus().publish(DOOR_OPENED, this);
     }
     @Override
     public void close() {
+        if(getScene()==null) return;
         isOpened = false;
         int firstX = getPosX()/16;
         int firstY = getPosY()/16;
-        int secondX = isHorizontal ? getPosX()/16+1 : getPosX()/16;
+        /*int secondX = isHorizontal ? getPosX()/16+1 : getPosX()/16;
         int secondY = isHorizontal ? getPosY()/16 : getPosY()/16+1;
         getScene().getMap().getTile(firstX, firstY).setType(MapTile.Type.WALL);
-        getScene().getMap().getTile(secondX, secondY).setType(MapTile.Type.WALL);
+        getScene().getMap().getTile(secondX, secondY).setType(MapTile.Type.WALL);*/
+        if(isHorizontal){
+            for(int i=0; i<doorAnimation.getWidth()/16; i++){
+                getScene().getMap().getTile(firstX+i, firstY).setType(MapTile.Type.WALL);
+            }
+        }else{
+            for(int i=0; i<doorAnimation.getHeight()/16; i++){
+                getScene().getMap().getTile(firstX, firstY+i).setType(MapTile.Type.WALL);
+            }
+        }
         updateAnimation();
         getScene().getMessageBus().publish(DOOR_CLOSED, this);
     }

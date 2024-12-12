@@ -10,8 +10,9 @@ public class Energy extends AbstractActor implements Usable<Alive> {
     }
     @Override
     public void useWith(Alive actor){
+        if(actor==null) return;
         if (actor.getHealth().getValue() == 100) return;
-        actor.getHealth().setActualHealth(100);
+        actor.getHealth().restore();
         getScene().removeActor(this);
     }
     @Override

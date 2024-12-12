@@ -48,9 +48,11 @@ public enum Direction {
         }
     }
     public Direction combine(Direction other){
-        if(this==other) return this;
+        int combinedDx = this.dx + other.dx;
+        int combinedDy = this.dy + other.dy;
+
         for(Direction direction : Direction.values()){
-            if((direction.dx==this.dx + other.dx) && (direction.dy==this.dy + other.dy)){
+            if((direction.dx==combinedDx) && (direction.dy==combinedDy)){
                 return direction;
             }
         }

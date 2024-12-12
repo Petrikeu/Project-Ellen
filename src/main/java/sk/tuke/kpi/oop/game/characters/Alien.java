@@ -9,6 +9,7 @@ import sk.tuke.kpi.gamelib.actions.Wait;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
+import sk.tuke.kpi.gamelib.messages.Topic;
 import sk.tuke.kpi.oop.game.behaviours.Behaviour;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Movable;
@@ -20,12 +21,18 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
     private Move<?> currentMove;
     private Health health;
     private Behaviour<? super Alien> behaviour;
+    //public static final Topic<Alien> ALIEN_DIED = Topic.create("ALIEN_DIED", Alien.class);
 
     public Alien(Behaviour<? super Alien> behaviour){
         setAnimation(new Animation("sprites/alien.png", 32, 32, 0.1f));
         isMoving = false;
         getAnimation().stop();
         health = new Health(100, 100);
+        /*health.onFatigued(() -> {
+            if(getScene()!=null){
+                getScene().getMessageBus().publish(Alien.ALIEN_DIED, this);
+            }
+        });*/
         this.behaviour = behaviour;
     }
     public void setCurrentMove(Move<?> move){
@@ -72,16 +79,14 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
             new ActionSequence<Actor>(
                 new Invoke<Actor>(() -> {
                     for(Actor otherActor : scene.getActors()){
-                        if(otherActor instanceof Alive && !(otherActor instanceof Enemy)){
-                            if(otherActor.intersects(this)){
-                                //if(this instanceof MotherAlien) {
-                                    //((Alive) otherActor).getHealth().drain(20);
-                                //}else {
-                                    ((Alive) otherActor).getHealth().drain(1);
-                                    System.out.println("AU!"+ ((Alive) otherActor).getHealth().getValue());
-                                //}
+                        if(otherActor instanceof Alive && !(otherActor instanceof Enemy)&&(otherActor.intersects(this))){
+                            if(this instanceof MotherAlien) {
+                                ((Alive) otherActor).getHealth().drain(20);
+                                System.out.println("VELKE AU!"+ ((Alive) otherActor).getHealth().getValue());
+                            }else {
+                                ((Alive) otherActor).getHealth().drain(1);
+                                System.out.println("AU!"+ ((Alive) otherActor).getHealth().getValue());
                             }
-
                         }
                     }
                 }),
@@ -91,7 +96,8 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
     }
     public void checkHealth(){
         if(health.getValue()<=0){
-            health.setActualHealth(0);
+            if(getScene()==null) return;
+            health.exhaust();
             getScene().removeActor(this);
         }
     }

@@ -24,7 +24,8 @@ public class Bullet extends AbstractActor implements Fireable {
     public void startedMoving(Direction direction) {
         if(getScene()==null) return;
         getAnimation().setRotation(direction.getAngle());
-        new Move<>(direction).scheduleFor(this);
+        //System.out.println("NOVY MOVE PRE BULLET");
+        new Move<>(direction, Float.MAX_VALUE).scheduleFor(this);
     }
     @Override
     public void collidedWithWall() {
@@ -38,9 +39,6 @@ public class Bullet extends AbstractActor implements Fireable {
             if(actor instanceof Alive && this.intersects(actor) && !(actor instanceof Ripley)){
                 ((Alive) actor).getHealth().drain(damage);
                 getScene().removeActor(this);
-                /*if(((Alive) actor).getHealth().getValue()<=0){
-                    getScene().removeActor(actor);
-                }*/
                 break;
             }
         }

@@ -28,8 +28,6 @@ public class FirstSteps implements SceneListener {
     public void sceneInitialized(@NotNull Scene scene) {
         SceneListener.super.sceneInitialized(scene);
         Ripley ripley = scene.getFirstActorByType(Ripley.class);
-        ripley.setAmmo(5);
-        ripley.getHealth().setActualHealth(10);
         if(ripley==null){
             System.out.println("Ripley not found in the scene.");
             return;
@@ -87,9 +85,16 @@ public class FirstSteps implements SceneListener {
             movableListener.dispose();
             keeperListener.dispose();
         });
-        scene.getMessageBus().subscribe(VENTILATOR_REPAIRED, (Ventilator ventilator) ->{
-            energyDecreaseLoop.dispose();
+        /*scene.getMessageBus().subscribe(ALIEN_DIED, deadAlien ->{
+            if(deadAlien!=null) scene.removeActor(deadAlien);
+        });*/
+
+        scene.getMessageBus().subscribe(DOOR_OPENED, door ->{
+            scene.getMessageBus().subscribe(VENTILATOR_REPAIRED, (Ventilator ventilator) ->{
+                energyDecreaseLoop.dispose();
+            });
         });
+
     }
     @Override
     public void sceneUpdating(@NotNull Scene scene) {

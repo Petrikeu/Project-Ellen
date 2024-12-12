@@ -16,9 +16,8 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Arm
     private final Backpack backpack;
     private final Health health;
     private boolean isMoving;
-    private Animation dieAnimation;
+    private final Animation dieAnimation;
     public static final Topic<Ripley> RIPLEY_DIED = Topic.create("RIPLEY_DIED", Ripley.class);
-    private int actualHealth;
     private Firearm weapon;
     private Direction direction;
 
@@ -30,7 +29,7 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Arm
         dieAnimation = new Animation("sprites/player_die.png", 32,32,0.1f);
         this.backpack = new Backpack("HUHUHUHUHUH", 10);
         isMoving = false;
-        this.actualHealth = 10;
+        int actualHealth = 10;
         health = new Health(actualHealth, 100);
         //KED ZOMRIE
         health.onFatigued(() -> {
@@ -41,10 +40,9 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Arm
             }
             if(getScene()!=null){
                 getScene().getMessageBus().publish(Ripley.RIPLEY_DIED, this);
-                //getScene().cancelActions(this);
             }
         });
-        weapon = new Gun(100, 100);
+        weapon = new Gun(10, 100);
         weapon.setOwner(this);
 
         //checkEnergy();

@@ -3,25 +3,24 @@ package sk.tuke.kpi.oop.game.controllers;
 import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.Input;
 import sk.tuke.kpi.gamelib.KeyboardListener;
+import sk.tuke.kpi.oop.game.DefectiveLight;
 import sk.tuke.kpi.oop.game.Keeper;
+import sk.tuke.kpi.oop.game.Reactor;
 import sk.tuke.kpi.oop.game.Repairable;
 import sk.tuke.kpi.oop.game.actions.Drop;
 import sk.tuke.kpi.oop.game.actions.Shift;
 import sk.tuke.kpi.oop.game.actions.Take;
 import sk.tuke.kpi.oop.game.actions.Use;
-import sk.tuke.kpi.oop.game.items.AccessCard;
-import sk.tuke.kpi.oop.game.items.Collectible;
-import sk.tuke.kpi.oop.game.items.Hammer;
-import sk.tuke.kpi.oop.game.items.Usable;
+import sk.tuke.kpi.oop.game.items.*;
 import sk.tuke.kpi.oop.game.openables.LockedDoor;
 
-public class KeeperController implements KeyboardListener {
-    private Keeper keeper;
+import java.util.Objects;
 
+public class KeeperController implements KeyboardListener {
+    private final Keeper keeper;
     public KeeperController(Keeper keeper) {
         this.keeper = keeper;
     }
-
     @Override
     public void keyPressed(Input.Key key) {
         if (keeper == null) return;
@@ -34,7 +33,31 @@ public class KeeperController implements KeyboardListener {
                 .findFirst()
                 .ifPresent(actor -> new Use<>((Usable<?>) actor).scheduleForIntersectingWith(keeper));
         }
-        if (key == Input.Key.B && keeper.getBackpack().peek() instanceof Usable) {
+        if(key== Input.Key.B &&(keeper.getBackpack().peek() instanceof Usable)){
+            Usable<?> usable = (Usable<?>) keeper.getBackpack().peek();
+            for(Actor otherActor : Objects.requireNonNull(keeper.getScene()).getActors()){
+                if(usable instanceof AccessCard && (otherActor instanceof LockedDoor && keeper.intersects(otherActor))){
+                    System.out.println("ODOMYKAM");
+                    new Use<>(usable).scheduleForIntersectingWith(keeper);
+                    keeper.getBackpack().remove((Collectible) usable);
+                }else if(usable instanceof Hammer && otherActor instanceof Repairable && keeper.intersects(otherActor)){
+                    System.out.println("OPRAVUJEM");
+                    new Use<>(usable).scheduleForIntersectingWith(keeper);
+                    keeper.getBackpack().remove((Collectible) usable);
+                }else if(usable instanceof Wrench && otherActor instanceof DefectiveLight && keeper.intersects(otherActor)){
+                    System.out.println("OPRAVUJEM DEFECTIVE LIGHT");
+                    new Use<>(usable).scheduleForIntersectingWith(keeper);
+                    keeper.getBackpack().remove((Collectible) usable);
+                } else if(usable instanceof FireExtinguisher && otherActor instanceof Reactor && keeper.intersects(otherActor)){
+                    System.out.println("OPRAVUJEM REACTOR");
+                    new Use<>(usable).scheduleForIntersectingWith(keeper);
+                    keeper.getBackpack().remove((Collectible) usable);
+                }
+            }
+        }
+    }
+}
+        /*if (key == Input.Key.B && keeper.getBackpack().peek() instanceof Usable) {
             //if (keeper.getBackpack().peek() instanceof Usable) {
                 Usable<?> usable = (Usable<?>) keeper.getBackpack().peek();
                 //Access card
@@ -68,7 +91,6 @@ public class KeeperController implements KeyboardListener {
                     keeper.getBackpack().remove((Collectible) usable);
                 }
             //}
-        }
-    }
-}
+        }*/
+
 
