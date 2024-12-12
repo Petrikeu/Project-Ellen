@@ -67,19 +67,18 @@ public class Move<T extends Movable> implements Action<T> {
         }
         int dx = direction.getDx()*actor.getSpeed();
         int dy = direction.getDy()* actor.getSpeed();
-
         int originalX = actor.getPosX();
         int originalY = actor.getPosY();
 
-        //actor beha pri stene
         actor.setPosition(originalX + dx, originalY + dy);
-        if(scene.getMap().intersectsWithWall(actor) && actor instanceof Bullet){
-            ((Bullet) actor).collidedWithWall();
-            stop();
-            //done = true;
-            return;
-        }
+        //actor beha pri stene
         if(scene.getMap().intersectsWithWall(actor)){
+            if(actor instanceof Bullet){
+                actor.collidedWithWall();
+                stop();
+                done = true;
+                return;
+            }
             actor.setPosition(originalX + dx, originalY);
             if(scene.getMap().intersectsWithWall(actor)){
                 actor.setPosition(originalX, originalY + dy);
@@ -99,7 +98,7 @@ public class Move<T extends Movable> implements Action<T> {
                 Ammo ammo = (Ammo) otherActor;
                 new Use<>(ammo).scheduleFor((Ripley) actor);
             }
-            if(otherActor instanceof Alive && !(otherActor instanceof Ripley) && actor instanceof Bullet && otherActor.intersects(actor)){
+            if(otherActor instanceof Alive && !(otherActor instanceof Ripley) && actor instanceof Bullet && actor.intersects(otherActor)){
                 ((Bullet) actor).collidedWithActor();
                 stop();
                 done = true;

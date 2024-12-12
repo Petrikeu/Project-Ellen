@@ -35,9 +35,11 @@ public class Bullet extends AbstractActor implements Fireable {
         if(getScene()==null) return;
         for(Actor actor : getScene().getActors()){
             if(actor instanceof Alive && this.intersects(actor) && !(actor instanceof Ripley)){
-                ((Alive) actor).getHealth().drain(damage);
+                if(((Alive) actor).getHealth()!=null) {
+                    ((Alive) actor).getHealth().drain(damage);
+                }
                 getScene().removeActor(this);
-                break;
+                return;
             }
         }
     }

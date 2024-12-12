@@ -14,7 +14,11 @@ public class Drop <D extends Keeper> extends AbstractAction<D> {
             return;
         }
         Collectible collectible = keeper.getBackpack().peek();
-        if(collectible!=null) keeper.getBackpack().remove(collectible);
+        if(collectible==null){
+            setDone(true);
+            return;
+        }
+        keeper.getBackpack().remove(collectible);
         int centerX = keeper.getPosX() + keeper.getWidth() / 2;
         int centerY = keeper.getPosY() + keeper.getHeight() /2;
         keeper.getScene().addActor(collectible, centerX, centerY);

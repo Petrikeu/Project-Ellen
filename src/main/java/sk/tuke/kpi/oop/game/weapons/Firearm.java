@@ -3,9 +3,8 @@ import sk.tuke.kpi.oop.game.characters.Armed;
 
 public abstract class Firearm {
     private int actualAmmo;
-    private int maxAmmo;
+    private final int maxAmmo;
     private Armed owner;
-    private Fireable bullet;
 
     public Firearm(int actualAmmo, int maxAmmo){
         this.actualAmmo = actualAmmo;
@@ -37,8 +36,9 @@ public abstract class Firearm {
         if(owner==null || owner.getScene()==null) {
             return null;
         }
-        if(actualAmmo>0) actualAmmo--;
-        bullet = createBullet();
+        Bullet bullet = (Bullet) createBullet();
+        if(bullet==null) return null;
+        actualAmmo--;
         //owner.getScene().addActor(bullet, owner.getPosX(), owner.getPosY());
         //bullet.startedMoving(((Ripley) owner).getDirection());
         return bullet;

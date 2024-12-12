@@ -7,7 +7,6 @@ public class Gun extends Firearm {
     }
     @Override
     protected Fireable createBullet() {
-        Bullet bullet = new Bullet();
-        return bullet;
+        return new Bullet();
     }
 }
