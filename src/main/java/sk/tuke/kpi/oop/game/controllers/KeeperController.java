@@ -14,15 +14,18 @@ import sk.tuke.kpi.oop.game.actions.Use;
 import sk.tuke.kpi.oop.game.items.*;
 import sk.tuke.kpi.oop.game.openables.LockedDoor;
 
+import javax.security.auth.kerberos.KerberosTicket;
 import java.util.Objects;
 
 public class KeeperController implements KeyboardListener {
     private final Keeper keeper;
+    private Input.Key key;
     public KeeperController(Keeper keeper) {
         this.keeper = keeper;
     }
     @Override
     public void keyPressed(Input.Key key) {
+        this.key = key;
         if (keeper == null) return;
         if (key == Input.Key.ENTER) new Take<>().scheduleFor(keeper);
         if (key == Input.Key.BACKSPACE) new Drop<>().scheduleFor(keeper);
@@ -33,9 +36,10 @@ public class KeeperController implements KeyboardListener {
                 .findFirst()
                 .ifPresent(actor -> new Use<>((Usable<?>) actor).scheduleForIntersectingWith(keeper));
         }
-        if(key== Input.Key.B &&(keeper.getBackpack().peek() instanceof Usable)){
-            Usable<?> usable = (Usable<?>) keeper.getBackpack().peek();
-            for(Actor otherActor : Objects.requireNonNull(keeper.getScene()).getActors()){
+        if(key== Input.Key.B &&(keeper.getBackpack().peek() instanceof Usable)) {
+            whenBisPressed();
+        }
+            /*for(Actor otherActor : Objects.requireNonNull(keeper.getScene()).getActors()){
                 if(usable instanceof AccessCard && (otherActor instanceof LockedDoor && keeper.intersects(otherActor))){
                     System.out.println("ODOMYKAM");
                     new Use<>(usable).scheduleForIntersectingWith(keeper);
@@ -52,45 +56,49 @@ public class KeeperController implements KeyboardListener {
                     System.out.println("OPRAVUJEM REACTOR");
                     new Use<>(usable).scheduleForIntersectingWith(keeper);
                     keeper.getBackpack().remove((Collectible) usable);
+                }else{
+                    new Use<>(usable).scheduleForIntersectingWith(keeper);
+                    keeper.getBackpack().remove((Collectible) usable);
                 }
+            }*/
+
+    }
+    public void whenBisPressed() {
+        if (keeper.getBackpack().peek() instanceof Usable) {
+            Usable<?> usable = (Usable<?>) keeper.getBackpack().peek();
+            //Access card
+            if (usable instanceof AccessCard) {
+                boolean doorFound = false;
+                for (Actor actor : keeper.getScene().getActors()) {
+                    if (actor instanceof LockedDoor && keeper.intersects(actor)) {
+                        System.out.println("ODOMYKAM");
+                        new Use<>(usable).scheduleForIntersectingWith(keeper);
+                        keeper.getBackpack().remove((Collectible) usable);
+                        doorFound = true;
+                        break;
+                    }
+                }
+                if (!doorFound) System.out.println("NEEEEEODOMYKAM");
+
+            } else if (usable instanceof Hammer) {
+                boolean repairableFound = false;
+                for (Actor actor : keeper.getScene().getActors()) {
+                    if (actor instanceof Repairable && keeper.intersects(actor)) {
+                        System.out.println("OPRAVUJEM");
+                        new Use<>(usable).scheduleForIntersectingWith(keeper);
+                        keeper.getBackpack().remove((Collectible) usable);
+                        repairableFound = true;
+                        break;
+                    }
+                }
+                if (!repairableFound) System.out.println("NEOPRAVUJEEEEEM");
+            } else {
+                new Use<>(usable).scheduleForIntersectingWith(keeper);
+                keeper.getBackpack().remove((Collectible) usable);
             }
         }
     }
 }
-        /*if (key == Input.Key.B && keeper.getBackpack().peek() instanceof Usable) {
-            //if (keeper.getBackpack().peek() instanceof Usable) {
-                Usable<?> usable = (Usable<?>) keeper.getBackpack().peek();
-                //Access card
-                if (usable instanceof AccessCard) {
-                    boolean doorFound = false;
-                    for (Actor actor : keeper.getScene().getActors()) {
-                        if (actor instanceof LockedDoor && keeper.intersects(actor)) {
-                            System.out.println("ODOMYKAM");
-                            new Use<>(usable).scheduleForIntersectingWith(keeper);
-                            keeper.getBackpack().remove((Collectible) usable);
-                            doorFound = true;
-                            break;
-                        }
-                    }
-                    if (!doorFound) System.out.println("NEEEEEODOMYKAM");
 
-                } else if (usable instanceof Hammer) {
-                    boolean repairableFound = false;
-                    for (Actor actor : keeper.getScene().getActors()) {
-                        if (actor instanceof Repairable && keeper.intersects(actor)) {
-                            System.out.println("OPRAVUJEM");
-                            new Use<>(usable).scheduleForIntersectingWith(keeper);
-                            keeper.getBackpack().remove((Collectible) usable);
-                            repairableFound = true;
-                            break;
-                        }
-                    }
-                    if (!repairableFound) System.out.println("NEOPRAVUJEEEEEM");
-                } else {
-                    new Use<>(usable).scheduleForIntersectingWith(keeper);
-                    keeper.getBackpack().remove((Collectible) usable);
-                }
-            //}
-        }*/
 
 

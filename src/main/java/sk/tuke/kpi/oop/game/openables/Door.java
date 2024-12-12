@@ -37,6 +37,7 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
             isHorizontal = true;
             doorAnimation = new Animation("sprites/hdoor.png", 32, 16, 0.1f);
         }
+        setTiles();
         setAnimation(doorAnimation);
         updateAnimation();
     }
@@ -111,6 +112,22 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         }else{
             doorAnimation.setPlayMode(Animation.PlayMode.ONCE_REVERSED);
             doorAnimation.play();
+        }
+    }
+    public void setTiles(){
+        if(getScene()==null) return;
+        int firstX = getPosX()/16;
+        int firstY = getPosY()/16;
+        if(isHorizontal){
+            if(isHorizontal){
+                for(int i=0; i<doorAnimation.getWidth()/16; i++){
+                    getScene().getMap().getTile(firstX+i, firstY).setType(MapTile.Type.WALL);
+                }
+            }else{
+                for(int i=0; i<doorAnimation.getHeight()/16; i++){
+                    getScene().getMap().getTile(firstX, firstY+i).setType(MapTile.Type.WALL);
+                }
+            }
         }
     }
     public static final Topic<Door> DOOR_OPENED = Topic.create("door opened", Door.class);

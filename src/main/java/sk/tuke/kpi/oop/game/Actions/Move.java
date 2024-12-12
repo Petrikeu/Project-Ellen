@@ -51,9 +51,7 @@ public class Move<T extends Movable> implements Action<T> {
         if(isDone()) return;
         if(!isStarted){
             isStarted = true;
-            if(!(actor instanceof Bullet)) {
-                actor.startedMoving(direction);
-            }
+            if(!(actor instanceof Bullet)) actor.startedMoving(direction);
         }
         totalTime += deltaTime;
         if(totalTime >= duration){
@@ -67,7 +65,6 @@ public class Move<T extends Movable> implements Action<T> {
             done = true;
             return;
         }
-
         int dx = direction.getDx()*actor.getSpeed();
         int dy = direction.getDy()* actor.getSpeed();
 
@@ -79,7 +76,7 @@ public class Move<T extends Movable> implements Action<T> {
         if(scene.getMap().intersectsWithWall(actor) && actor instanceof Bullet){
             ((Bullet) actor).collidedWithWall();
             stop();
-            done = true;
+            //done = true;
             return;
         }
         if(scene.getMap().intersectsWithWall(actor)){

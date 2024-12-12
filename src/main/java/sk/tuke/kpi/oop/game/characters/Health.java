@@ -20,6 +20,7 @@ public class Health {
         return actualHealth;
     }
     public void refill(int amount){
+        if(actualHealth==maxHealth) return;
         if(actualHealth + amount >= maxHealth){
             actualHealth = maxHealth;
             return;
@@ -27,6 +28,7 @@ public class Health {
         actualHealth += amount;
     }
     public void restore(){
+        if(actualHealth==maxHealth) return;
         actualHealth = maxHealth;
     }
     public void drain(int amount){
