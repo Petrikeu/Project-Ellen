@@ -4,7 +4,6 @@ import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Direction;
-import sk.tuke.kpi.oop.game.actions.Move;
 import sk.tuke.kpi.oop.game.characters.Alive;
 import sk.tuke.kpi.oop.game.characters.Ripley;
 
@@ -24,8 +23,7 @@ public class Bullet extends AbstractActor implements Fireable {
     public void startedMoving(Direction direction) {
         if(getScene()==null) return;
         getAnimation().setRotation(direction.getAngle());
-        //System.out.println("NOVY MOVE PRE BULLET");
-        new Move<>(direction, Float.MAX_VALUE).scheduleFor(this);
+        //new Move<>(direction, Float.MAX_VALUE).scheduleFor(this);
     }
     @Override
     public void collidedWithWall() {

@@ -8,8 +8,8 @@ public class MotherAlien extends Alien {
     private Health health;
     private Behaviour<? super Alien> behaviour;
 
-    public MotherAlien(Behaviour<? super Alien> behaviour){
-        super(behaviour);
+    public MotherAlien(int healthValue, Behaviour<? super Alien> behaviour){
+        super(healthValue, behaviour);
         setAnimation(new Animation("sprites/mother.png", 112, 162, 0.2f));
         getAnimation().stop();
         actualHealth = 200;

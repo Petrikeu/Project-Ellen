@@ -1,6 +1,5 @@
 package sk.tuke.kpi.oop.game.weapons;
 import sk.tuke.kpi.oop.game.characters.Armed;
-import sk.tuke.kpi.oop.game.characters.Ripley;
 
 public abstract class Firearm {
     private int actualAmmo;
@@ -40,12 +39,8 @@ public abstract class Firearm {
         }
         if(actualAmmo>0) actualAmmo--;
         bullet = createBullet();
-        owner.getScene().addActor(bullet, owner.getPosX(), owner.getPosY());
-        //if(owner != null){
-            //ODSTRANENE KVOLI ARENE
-            //System.out.println("BULLET BY SA MALA HYBAT");
-        bullet.startedMoving(((Ripley) owner).getDirection());
-        //}
+        //owner.getScene().addActor(bullet, owner.getPosX(), owner.getPosY());
+        //bullet.startedMoving(((Ripley) owner).getDirection());
         return bullet;
     }
     protected abstract Fireable createBullet();

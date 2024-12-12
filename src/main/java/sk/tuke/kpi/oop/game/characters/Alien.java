@@ -21,12 +21,14 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
     private Health health;
     private Behaviour<? super Alien> behaviour;
     //public static final Topic<Alien> ALIEN_DIED = Topic.create("ALIEN_DIED", Alien.class);
-
-    public Alien(Behaviour<? super Alien> behaviour){
+    public Alien(){
+        this(100, null);
+    }
+    public Alien(int healthValue, Behaviour<? super Alien> behaviour){
         setAnimation(new Animation("sprites/alien.png", 32, 32, 0.1f));
         isMoving = false;
         getAnimation().stop();
-        health = new Health(100, 100);
+        health = new Health(healthValue, healthValue);
         /*health.onFatigued(() -> {
             if(getScene()!=null){
                 getScene().getMessageBus().publish(Alien.ALIEN_DIED, this);

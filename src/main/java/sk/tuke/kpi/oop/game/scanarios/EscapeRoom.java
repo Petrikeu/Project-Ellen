@@ -33,9 +33,9 @@ public class EscapeRoom implements SceneListener {
                 case "exit door":
                     return new Door("exit door", Door.Orientation.VERTICAL);
                  case "alien":
-                    if(Objects.equals(type, "running")) return new Alien(new RandomlyMoving());
+                    if(Objects.equals(type, "running")) return new Alien(100, new RandomlyMoving());
                     else if(Objects.equals(type, "waiting1")) {
-                        return new Alien(
+                        return new Alien(100,
                             new Observing<>(
                                 Door.DOOR_OPENED,
                                 door -> door != null && Objects.equals(door.getName(), "front door"),
@@ -43,7 +43,7 @@ public class EscapeRoom implements SceneListener {
                             )
                         );
                     }else if(Objects.equals(type, "waiting2")){
-                        return new Alien(
+                        return new Alien(100,
                             new Observing<>(
                                 Door.DOOR_OPENED,
                                 door -> door != null && Objects.equals(door.getName(), "back door"),
@@ -51,11 +51,11 @@ public class EscapeRoom implements SceneListener {
                             )
                         );
                     }
-                    else return new Alien(null);
+                    else return new Alien();
                 case "alien mother":
-                    if(Objects.equals(type, "running")) return new MotherAlien(new RandomlyMoving());
+                    if(Objects.equals(type, "running")) return new MotherAlien(200, new RandomlyMoving());
                     else if(Objects.equals(type, "waiting2")){
-                        return new MotherAlien(
+                        return new MotherAlien(200,
                             new Observing<>(
                                 Door.DOOR_OPENED,
                                 door -> door != null && Objects.equals(door.getName(), "back door"),
@@ -63,7 +63,7 @@ public class EscapeRoom implements SceneListener {
                             )
                         );
                     }
-                    else return new MotherAlien(null);
+                    else return new MotherAlien(200,null);
                 default:
                     return null;
             }

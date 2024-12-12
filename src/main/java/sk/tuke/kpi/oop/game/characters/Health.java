@@ -14,7 +14,7 @@ public class Health {
         effects = new Stack<>();
     }
     public Health(int health){
-        this.actualHealth = health;
+    this(health, health);
     }
     public int getValue(){
         return actualHealth;
@@ -28,7 +28,7 @@ public class Health {
         actualHealth += amount;
     }
     public void restore(){
-        if(actualHealth==maxHealth) return;
+        //if(actualHealth==maxHealth) return;
         actualHealth = maxHealth;
     }
     public void drain(int amount){

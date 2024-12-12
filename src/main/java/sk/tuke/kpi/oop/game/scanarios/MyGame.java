@@ -38,7 +38,7 @@ public class MyGame implements SceneListener {
                     Door secondDoor = new Door(Door.Orientation.HORIZONTAL);
                     return secondDoor;
                 case "ventilator": return new Ventilator();
-                case "alien": return new Alien(new RandomlyMoving());
+                case "alien": return new Alien(100, new RandomlyMoving());
                 default:
                     return null;
             }

@@ -58,9 +58,9 @@ public enum Direction {
         }
         return NONE;
     }
-    public static Direction fromAngle(float otherAngle){
-        otherAngle = otherAngle % 360;
-        if(otherAngle < 0) otherAngle =+ 360;
+    public static Direction fromAngle(float angel){
+        angel = angel % 360;
+        if(angel < 0) angel =+ 360;
 
         Direction closest = NONE;
         float diff = Float.MAX_VALUE;
@@ -69,7 +69,7 @@ public enum Direction {
             float directionAngle = otherDirection.getAngle();
             if(directionAngle<0) continue;
 
-            float diff2 = Math.abs(directionAngle- otherAngle);
+            float diff2 = Math.abs(directionAngle- angel);
             diff2 = Math.min(diff2, 360-diff2);
             if(diff2<diff){
                 diff = diff2;
