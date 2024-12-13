@@ -25,16 +25,14 @@ public class Fire<A extends Armed> extends AbstractAction<A> {
         int centerY = armed.getPosY() + armed.getHeight()/4;
         armed.getScene().addActor(fireable, centerX, centerY);
 
-        /*new Move<>(((Ripley) armed).getDirection(), Float.MAX_VALUE).scheduleFor(fireable);
-        fireable.startedMoving(((Ripley) armed).getDirection());*/
-        Direction direction = armed instanceof Ripley ? ((Ripley) armed).getDirection() : Direction.NONE;
-
+        //new Move<>(((Ripley) armed).getDirection(), Float.MAX_VALUE).scheduleFor(fireable);
         //Movable move = (Movable) new Move<>(direction, Float.MAX_VALUE);
-        //move.
         //new Move<>(direction, Float.MAX_VALUE).scheduleFor(fireable);
-        Objects.requireNonNull(armed.getScene()).scheduleAction(new Move<>(direction, Float.MAX_VALUE), fireable);
-        //fireable.startedMoving(direction);
-        //MOZNO TREBA POUZIT SCHEDULEACTION
+        Direction direction = ((Ripley) armed).getDirection();
+
+        Move<Fireable> move = new Move<>(direction, Float.MAX_VALUE);
+        armed.getScene().scheduleAction(move, fireable);
+        fireable.startedMoving(((Ripley) armed).getDirection());
         setDone(true);
     }
 }

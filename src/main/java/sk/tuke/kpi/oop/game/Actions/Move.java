@@ -52,8 +52,7 @@ public class Move<T extends Movable> implements Action<T> {
         if(isDone()) return;
         if(!isStarted){
             isStarted = true;
-            actor.startedMoving(direction);
-            //if(!(actor instanceof Bullet)) actor.startedMoving(direction);
+            if (!(actor instanceof Bullet)) actor.startedMoving(direction);
         }
         totalTime += deltaTime;
         if(totalTime >= duration){
@@ -111,6 +110,8 @@ public class Move<T extends Movable> implements Action<T> {
                 done = true;
                 return;
             }*/
+            //TOTO MOZNO KVOLI PODIENKAM NEJDE
+            //
             if(otherActor instanceof Alive && actor instanceof Bullet && actor.intersects(otherActor) && !(otherActor instanceof Ripley)){
                 //if(((Alive) otherActor).getHealth()!=null) {
                     ((Alive) otherActor).getHealth().drain(50);

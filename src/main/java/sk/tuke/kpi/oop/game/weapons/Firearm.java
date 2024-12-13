@@ -6,13 +6,13 @@ public abstract class Firearm {
     private final int maxAmmo;
     private Armed owner;
 
-    public Firearm(int actualAmmo, int maxAmmo){
-        this.actualAmmo = actualAmmo;
+    public Firearm(int initAmmo, int maxAmmo){
+        this.actualAmmo = initAmmo;
         this.maxAmmo = maxAmmo;
     }
-    public Firearm(int ammo){
-        this.actualAmmo = ammo;
-        this.maxAmmo = ammo;
+    public Firearm(int initAmmo){
+        this.actualAmmo = initAmmo;
+        this.maxAmmo = initAmmo;
     }
     public void setOwner(Armed owner){
         this.owner = owner;
@@ -32,20 +32,13 @@ public abstract class Firearm {
     }
 
     public Fireable fire(){
-        if(actualAmmo<=0) return null;
-        if(owner==null || owner.getScene()==null) {
+        /*if(owner==null || owner.getScene()==null) {
             return null;
-        }
-        Fireable bullet = createBullet();
-        System.out.println("BULLET CREATED: "+bullet);
-        if(bullet==null){
-            return null;
-        }
-        System.out.println("ACTUALAMMO--");
-        actualAmmo--;
-        //owner.getScene().addActor(bullet, owner.getPosX(), owner.getPosY());
-        //bullet.startedMoving(((Ripley) owner).getDirection());
-        return bullet;
+        }*/
+        if(actualAmmo > 0){
+            actualAmmo--;
+            return createBullet();
+        } else return null;
     }
     protected abstract Fireable createBullet();
 }

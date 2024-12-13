@@ -71,24 +71,25 @@ public enum Direction {
         return NONE;
     }
     public static Direction fromAngle(float angle){
-        angle = angle % 360;
-        if(angle < 0) angle += 360;
-
-        Direction closest = NONE;
-        float diff = Float.MAX_VALUE;
-
+        final float normalAngle = (angle % 360 + 360) % 360;
+        /*angle = angle % 360;
+        if(angle < 0) angle += 360;*/
+        class Result {
+            float minDiff = Float.MAX_VALUE;
+            Direction closest = Direction.NONE;
+        }
+        Result result = new Result();
         for(Direction otherDirection : Direction.values()){
-            float directionAngle = otherDirection.getAngle();
+            final float directionAngle = otherDirection.getAngle();
             if(directionAngle<0) continue;
-
-            float diff2 = Math.abs(directionAngle-angle);
-            diff2 = Math.min(diff2, 360-diff2);
-            if(diff2<diff){
-                diff = diff2;
-                closest = otherDirection;
+            final float difference = Math.abs(directionAngle-normalAngle);
+            final float currDiff = Math.min(difference, 360-difference);
+            if(currDiff<result.minDiff){
+                result.minDiff = currDiff;
+                result.closest = otherDirection;
             }
         }
-        return closest;
+        return result.closest;
     }
 }
 

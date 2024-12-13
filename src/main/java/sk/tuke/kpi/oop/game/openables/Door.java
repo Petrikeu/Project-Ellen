@@ -12,19 +12,6 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
     private Animation doorAnimation;
     private boolean isHorizontal;
 
-    /*public Door(Orientation orientation){
-        isOpened = false;
-        if(orientation==Orientation.VERTICAL) {
-            isHorizontal = false;
-            doorAnimation = new Animation("sprites/vdoor.png", 16, 32, 0.1f);
-        }else if(orientation==Orientation.HORIZONTAL){
-            isHorizontal = true;
-            doorAnimation = new Animation("sprites/hdoor.png", 32, 16, 0.1f);
-        }
-        setTiles();
-        setAnimation(doorAnimation);
-        updateAnimation();
-    }*/
     public Door(String name, Orientation orientation){
         super(name);
         isOpened = false;
@@ -65,12 +52,11 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         int secondY = isHorizontal ? getPosY()/16 : getPosY()/16+1;
         getScene().getMap().getTile(firstX, firstY).setType(MapTile.Type.CLEAR);
         getScene().getMap().getTile(secondX, secondY).setType(MapTile.Type.CLEAR);*/
-        if(isHorizontal){
-            for(int i=0; i<doorAnimation.getWidth()/16; i++){
+        int tileCount = isHorizontal ? doorAnimation.getWidth()/16 : doorAnimation.getHeight()/16;
+        for(int i=0; i<tileCount; i++){
+            if(isHorizontal){
                 getScene().getMap().getTile(firstX+i, firstY).setType(MapTile.Type.CLEAR);
-            }
-        }else{
-            for(int i=0; i<doorAnimation.getHeight()/16; i++){
+            }else{
                 getScene().getMap().getTile(firstX, firstY+i).setType(MapTile.Type.CLEAR);
             }
         }
@@ -87,13 +73,12 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         int secondY = isHorizontal ? getPosY()/16 : getPosY()/16+1;
         getScene().getMap().getTile(firstX, firstY).setType(MapTile.Type.WALL);
         getScene().getMap().getTile(secondX, secondY).setType(MapTile.Type.WALL);*/
+        int tileCount = isHorizontal ? doorAnimation.getWidth()/16 : doorAnimation.getHeight()/16;
+        for(int i=0; i<tileCount; i++){
         if(isHorizontal){
-            for(int i=0; i<doorAnimation.getWidth()/16; i++){
-                getScene().getMap().getTile(firstX+i, firstY).setType(MapTile.Type.WALL);
-            }
+            getScene().getMap().getTile(firstX+i, firstY).setType(MapTile.Type.WALL);
         }else{
-            for(int i=0; i<doorAnimation.getHeight()/16; i++){
-                getScene().getMap().getTile(firstX, firstY+i).setType(MapTile.Type.WALL);
+            getScene().getMap().getTile(firstX, firstY+i).setType(MapTile.Type.WALL);
             }
         }
         updateAnimation();
@@ -116,12 +101,11 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         if(getScene()==null) return;
         int firstX = getPosX()/16;
         int firstY = getPosY()/16;
-        if(isHorizontal){
-            for(int i=0; i<doorAnimation.getWidth()/16; i++){
+        int tileCount = isHorizontal ? doorAnimation.getWidth()/16 : doorAnimation.getHeight()/16;
+        for(int i=0; i<tileCount; i++){
+            if(isHorizontal){
                 getScene().getMap().getTile(firstX+i, firstY).setType(MapTile.Type.WALL);
-            }
-        }else{
-            for(int i=0; i<doorAnimation.getHeight()/16; i++){
+            }else{
                 getScene().getMap().getTile(firstX, firstY+i).setType(MapTile.Type.WALL);
             }
         }
