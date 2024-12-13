@@ -49,8 +49,19 @@ public enum Direction {
     }
     public Direction combine(Direction other){
         if(this==other) return this;
-        int combinedDx = this.dx + other.dx;
-        int combinedDy = this.dy + other.dy;
+        int combinedDx;
+        int combinedDy;
+
+        if(this.dx==other.dx){
+            combinedDx = other.dx;
+        }else{
+            combinedDx = this.dx+ other.dx;
+        }
+        if(this.dy==other.dy){
+            combinedDy = other.dy;
+        } else{
+            combinedDy = this.dy+other.dy;
+        }
 
         for(Direction direction : Direction.values()){
             if((direction.dx==combinedDx) && (direction.dy==combinedDy)){
@@ -59,7 +70,7 @@ public enum Direction {
         }
         return NONE;
     }
-    public static Direction fromAngle(float otherAngle){
+    /*public static Direction fromAngle(float otherAngle){
         otherAngle = otherAngle % 360;
         if(otherAngle < 0) otherAngle += 360;
 
@@ -78,5 +89,5 @@ public enum Direction {
             }
         }
         return closest;
-    }
+    }*/
 }

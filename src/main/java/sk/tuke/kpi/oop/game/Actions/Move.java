@@ -20,6 +20,7 @@ public class Move<T extends Movable> implements Action<T> {
     private float totalTime;
     private boolean done;
     private boolean isNextToWall;
+    private boolean isBullet;
 
     public Move(Direction direction, float duration){
         this.direction = direction;
@@ -69,12 +70,17 @@ public class Move<T extends Movable> implements Action<T> {
         int dy = direction.getDy()* actor.getSpeed();
         int originalX = actor.getPosX();
         int originalY = actor.getPosY();
-
+        if(actor instanceof Bullet){
+            isBullet = true;
+        }else{
+            isBullet = false;
+        }
         actor.setPosition(originalX + dx, originalY + dy);
         //actor beha pri stene
         if(scene.getMap().intersectsWithWall(actor)){
-            if(actor instanceof Bullet){
-                actor.collidedWithWall();
+            if(isBullet) actor.setPosition(originalX, originalY);
+            actor.collidedWithWall();
+            if(isBullet) {
                 stop();
                 done = true;
                 return;
@@ -104,6 +110,7 @@ public class Move<T extends Movable> implements Action<T> {
                 done = true;
                 return;
             }
+            //NIEKEDY BULLET BUGUJE A STOJI
         }
     }
     @Override
