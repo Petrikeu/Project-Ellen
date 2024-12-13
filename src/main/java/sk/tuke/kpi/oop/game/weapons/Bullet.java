@@ -12,7 +12,7 @@ public class Bullet extends AbstractActor implements Fireable {
     private int damage = 50;
 
     public Bullet(){
-        this.speed = 6;
+        this.speed = 4;
         setAnimation(new Animation("sprites/bullet.png", 16, 16));
     }
     @Override
@@ -23,7 +23,7 @@ public class Bullet extends AbstractActor implements Fireable {
     public void startedMoving(Direction direction) {
         if(getScene()==null) return;
         getAnimation().setRotation(direction.getAngle());
-        //new Move<>(direction, Float.MAX_VALUE).scheduleFor(this);
+        collidedWithActor();
     }
     @Override
     public void collidedWithWall() {

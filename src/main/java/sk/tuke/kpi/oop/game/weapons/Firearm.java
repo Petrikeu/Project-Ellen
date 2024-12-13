@@ -37,7 +37,11 @@ public abstract class Firearm {
             return null;
         }
         Fireable bullet = createBullet();
-        if(bullet==null) return null;
+        System.out.println("BULLET CREATED: "+bullet);
+        if(bullet==null){
+            return null;
+        }
+        System.out.println("ACTUALAMMO--");
         actualAmmo--;
         //owner.getScene().addActor(bullet, owner.getPosX(), owner.getPosY());
         //bullet.startedMoving(((Ripley) owner).getDirection());
