@@ -18,8 +18,8 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
     private int speed = 1;
     private boolean isMoving;
     private Move<?> currentMove;
-    private Health health;
-    private Behaviour<? super Alien> behaviour;
+    private final Health health;
+    private final Behaviour<? super Alien> behaviour;
     //public static final Topic<Alien> ALIEN_DIED = Topic.create("ALIEN_DIED", Alien.class);
     public Alien(){
         this(100, null);
@@ -75,7 +75,7 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
         super.addedToScene(scene);
         //planovanie random pohybu pre aliena
         if(behaviour!=null) behaviour.setUp(this);
-
+        //planovanie uberanie hp ripley
         new Loop<>(
             new ActionSequence<Actor>(
                 new Invoke<Actor>(() -> {

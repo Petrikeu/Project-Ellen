@@ -12,7 +12,7 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
     private Animation doorAnimation;
     private boolean isHorizontal;
 
-    public Door(Orientation orientation){
+    /*public Door(Orientation orientation){
         isOpened = false;
         if(orientation==Orientation.VERTICAL) {
             isHorizontal = false;
@@ -24,14 +24,14 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         setTiles();
         setAnimation(doorAnimation);
         updateAnimation();
-    }
+    }*/
     public Door(String name, Orientation orientation){
         super(name);
         isOpened = false;
         if(orientation==Orientation.VERTICAL) {
             isHorizontal = false;
             doorAnimation = new Animation("sprites/vdoor.png", 16, 32, 0.1f);
-        }else if(orientation==Orientation.HORIZONTAL){
+        }else{
             isHorizontal = true;
             doorAnimation = new Animation("sprites/hdoor.png", 32, 16, 0.1f);
         }

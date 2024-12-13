@@ -26,7 +26,7 @@ public class MissionImpossible implements SceneListener {
                 case "access card":
                     return new AccessCard();
                 case "door":
-                    return new LockedDoor(Door.Orientation.VERTICAL);
+                    return new LockedDoor("door", Door.Orientation.VERTICAL);
                 case "locker":
                     return new Locker();
                 case "ventilator":

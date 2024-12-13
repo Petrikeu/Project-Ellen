@@ -29,7 +29,7 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Arm
         dieAnimation = new Animation("sprites/player_die.png", 32,32,0.1f);
         this.backpack = new Backpack("HUHUHUHUHUH", 10);
         isMoving = false;
-        int actualHealth = 10;
+        int actualHealth = 100;
         health = new Health(actualHealth, 100);
         //KED ZOMRIE
         health.onFatigued(() -> {

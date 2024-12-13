@@ -36,7 +36,7 @@ public abstract class Firearm {
         if(owner==null || owner.getScene()==null) {
             return null;
         }
-        Bullet bullet = (Bullet) createBullet();
+        Fireable bullet = createBullet();
         if(bullet==null) return null;
         actualAmmo--;
         //owner.getScene().addActor(bullet, owner.getPosX(), owner.getPosY());

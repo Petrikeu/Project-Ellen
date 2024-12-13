@@ -8,6 +8,7 @@ import sk.tuke.kpi.oop.game.behaviours.RandomlyMoving;
 import sk.tuke.kpi.oop.game.Locker;
 import sk.tuke.kpi.oop.game.Ventilator;
 import sk.tuke.kpi.oop.game.characters.Alien;
+import sk.tuke.kpi.oop.game.characters.MotherAlien;
 import sk.tuke.kpi.oop.game.characters.Ripley;
 import sk.tuke.kpi.oop.game.items.AccessCard;
 import sk.tuke.kpi.oop.game.items.Ammo;
@@ -30,15 +31,15 @@ public class MyGame implements SceneListener {
                 case "locker":
                     return new Locker();
                 case "first door":
-                    LockedDoor lockedDoor = new LockedDoor(Door.Orientation.VERTICAL);
-                    return lockedDoor;
+                    return new LockedDoor("first door", Door.Orientation.VERTICAL);
                 case "first card":
                     return new AccessCard();
                 case "second door":
-                    Door secondDoor = new Door(Door.Orientation.HORIZONTAL);
-                    return secondDoor;
+                    return new Door("second door", Door.Orientation.HORIZONTAL);
                 case "ventilator": return new Ventilator();
                 case "alien": return new Alien(100, new RandomlyMoving());
+                case "motherAlien":
+                    return new MotherAlien(200, new RandomlyMoving());
                 default:
                     return null;
             }
