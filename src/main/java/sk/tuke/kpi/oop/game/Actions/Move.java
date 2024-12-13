@@ -104,10 +104,17 @@ public class Move<T extends Movable> implements Action<T> {
                 Ammo ammo = (Ammo) otherActor;
                 new Use<>(ammo).scheduleFor((Ripley) actor);
             }
-            if(otherActor instanceof Alive && !(otherActor instanceof Ripley) && actor instanceof Bullet && actor.intersects(otherActor)){
+            /*if(otherActor instanceof Alive && !(otherActor instanceof Ripley) && actor instanceof Bullet && actor.intersects(otherActor)){
                 ((Bullet) actor).collidedWithActor();
                 stop();
                 done = true;
+                return;
+            }*/
+            if(otherActor instanceof Alive && actor instanceof Bullet && actor.intersects(otherActor) && !(otherActor instanceof Ripley)){
+                //if(((Alive) otherActor).getHealth()!=null) {
+                    ((Alive) otherActor).getHealth().drain(50);
+                //}
+                scene.removeActor(actor);
                 return;
             }
             //NIEKEDY BULLET BUGUJE A STOJI

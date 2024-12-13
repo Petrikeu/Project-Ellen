@@ -38,6 +38,7 @@ public class Fire<A extends Armed> extends AbstractAction<A> {
         Direction direction = armed instanceof Ripley ? ((Ripley) armed).getDirection() : Direction.NONE;
         new Move<>(direction, Float.MAX_VALUE).scheduleFor(fireable);
         fireable.startedMoving(direction);
+        //MOZNO TREBA POUZIT SCHEDULEACTION
         setDone(true);
     }
 }
