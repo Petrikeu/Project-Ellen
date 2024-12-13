@@ -52,7 +52,8 @@ public class Move<T extends Movable> implements Action<T> {
         if(isDone()) return;
         if(!isStarted){
             isStarted = true;
-            if(!(actor instanceof Bullet)) actor.startedMoving(direction);
+            actor.startedMoving(direction);
+            //if(!(actor instanceof Bullet)) actor.startedMoving(direction);
         }
         totalTime += deltaTime;
         if(totalTime >= duration){
