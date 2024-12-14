@@ -40,8 +40,8 @@ public class MyGame implements SceneListener {
                 case "alien": return new Alien(100, new RandomlyMoving());
                 case "motherAlien":
                     return new MotherAlien(200, new RandomlyMoving());
-                case "shooter":
-                    return new Shooter(Shooter.Orientation.HORIZONTAL);
+                /*case "shooter":
+                    return new Shooter(Shooter.Orientation.HORIZONTAL);*/
                 default:
                     return null;
             }
