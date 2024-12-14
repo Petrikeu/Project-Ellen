@@ -4,9 +4,7 @@ package sk.tuke.kpi.oop.game.actions;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.characters.Armed;
 import sk.tuke.kpi.oop.game.characters.Ripley;
-import sk.tuke.kpi.oop.game.weapons.Fireable;
-
-import java.util.Objects;
+  import sk.tuke.kpi.oop.game.weapons.Fireable;
 
 public class Fire<A extends Armed> extends AbstractAction<A> {
     @Override
@@ -28,6 +26,9 @@ public class Fire<A extends Armed> extends AbstractAction<A> {
         //new Move<>(((Ripley) armed).getDirection(), Float.MAX_VALUE).scheduleFor(fireable);
         //Movable move = (Movable) new Move<>(direction, Float.MAX_VALUE);
         //new Move<>(direction, Float.MAX_VALUE).scheduleFor(fireable);
+        //if(armed instanceof Shooter) Direction direction
+
+        //TOTO BUDE PROBLEM, TREBA TO DAT PRE HOCIJAKEHO ARMED - NEPOUZIT VLASTNU FUNKCIU GETDIRECTION
         Direction direction = ((Ripley) armed).getDirection();
 
         Move<Fireable> move = new Move<>(direction, Float.MAX_VALUE);
