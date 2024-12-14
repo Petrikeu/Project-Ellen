@@ -66,7 +66,7 @@ public class FirstSteps implements SceneListener {
                 new ActionSequence<>(
                     new Invoke<Ripley>(() ->{
                         if (ripley.getHealth().getValue()>0){
-                            ripley.decreaseHealth(1);
+                            ripley.getHealth().drain(1);
                             System.out.println("HEALTH: "+ripley.getHealth().getValue());
                         }
                     }),

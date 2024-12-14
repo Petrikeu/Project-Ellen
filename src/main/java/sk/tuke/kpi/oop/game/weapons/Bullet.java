@@ -1,7 +1,11 @@
 package sk.tuke.kpi.oop.game.weapons;
 
+import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Actor;
+import sk.tuke.kpi.gamelib.Scene;
+import sk.tuke.kpi.gamelib.actions.Invoke;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
+import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.characters.Alive;
@@ -23,7 +27,6 @@ public class Bullet extends AbstractActor implements Fireable {
     public void startedMoving(Direction direction) {
         if(getScene()==null) return;
         getAnimation().setRotation(direction.getAngle());
-        collidedWithActor();
     }
     @Override
     public void collidedWithWall() {
@@ -33,14 +36,22 @@ public class Bullet extends AbstractActor implements Fireable {
     }
     public void collidedWithActor(){
         if(getScene()==null) return;
-        for(Actor actor : getScene().getActors()){
-            if(actor instanceof Alive && this.intersects(actor) && !(actor instanceof Ripley)){
-                if(((Alive) actor).getHealth()!=null) {
-                    ((Alive) actor).getHealth().drain(damage);
+        new Loop<>(
+            new Invoke<>(() -> {
+                for (Actor actor : getScene().getActors()) {
+                    if (actor instanceof Alive && this.intersects(actor) && !(actor instanceof Ripley)) {
+                        ((Alive) actor).getHealth().drain(damage);
+                        getScene().removeActor(this);
+                        return;
+                    }
                 }
-                getScene().removeActor(this);
-                return;
-            }
-        }
+            })
+        ).scheduleFor(this);
+    }
+
+    @Override
+    public void addedToScene(@NotNull Scene scene) {
+        super.addedToScene(scene);
+        collidedWithActor();
     }
 }

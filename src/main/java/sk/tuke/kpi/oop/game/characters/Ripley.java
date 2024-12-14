@@ -43,7 +43,7 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Arm
             }
         });
         weapon = new Gun(100, 100);
-        weapon.setOwner(this);
+        //weapon.setOwner(this);
 
         //checkEnergy();
     }
@@ -66,24 +66,7 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Arm
         int yTextPos = windowHeight - GameApplication.STATUS_LINE_OFFSET;
         getScene().getGame().getOverlay().drawText("Health: " + this.getHealth().getValue(), 120, yTextPos);
         getScene().getGame().getOverlay().drawText("Ammo: " + this.weapon.getAmmo(), 250, yTextPos);
-        //checkEnergy();
     }
-    public void decreaseHealth(int decrement){
-        health.drain(decrement);
-    }
-    /*public void checkEnergy(){
-        if(this.actualHealth<=0){
-            this.actualHealth = 0;
-            if (getAnimation() != dieAnimation){
-                setAnimation(dieAnimation);
-                dieAnimation.setPlayMode(Animation.PlayMode.ONCE);
-                dieAnimation.play();
-            }
-            if(getScene()!=null){
-                getScene().getMessageBus().publish(RIPLEY_DIED, this);
-            }
-        }
-    }*/
     public void startedMoving(Direction direction){
         if(!isMoving){
             getAnimation().play();

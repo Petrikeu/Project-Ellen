@@ -4,7 +4,6 @@ import sk.tuke.kpi.oop.game.characters.Armed;
 public abstract class Firearm {
     private int actualAmmo;
     private final int maxAmmo;
-    private Armed owner;
 
     public Firearm(int initAmmo, int maxAmmo){
         this.actualAmmo = initAmmo;
@@ -14,12 +13,6 @@ public abstract class Firearm {
         this.actualAmmo = initAmmo;
         this.maxAmmo = initAmmo;
     }
-    public void setOwner(Armed owner){
-        this.owner = owner;
-    }
-    /*public Actor getOwner(){
-        return owner;
-    }*/
     public int getAmmo(){
         return actualAmmo;
     }

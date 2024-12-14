@@ -70,10 +70,9 @@ public enum Direction {
         }
         return NONE;
     }
+
     public static Direction fromAngle(float angle){
         final float normalAngle = (angle % 360 + 360) % 360;
-        /*angle = angle % 360;
-        if(angle < 0) angle += 360;*/
         class Result {
             float minDiff = Float.MAX_VALUE;
             Direction closest = Direction.NONE;
