@@ -1,5 +1,4 @@
 package sk.tuke.kpi.oop.game.weapons;
-import sk.tuke.kpi.oop.game.characters.Armed;
 
 public abstract class Firearm {
     private int actualAmmo;
@@ -25,9 +24,6 @@ public abstract class Firearm {
     }
 
     public Fireable fire(){
-        /*if(owner==null || owner.getScene()==null) {
-            return null;
-        }*/
         if(actualAmmo > 0){
             actualAmmo--;
             return createBullet();
