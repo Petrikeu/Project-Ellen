@@ -5,6 +5,7 @@ import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.ActorFactory;
 import sk.tuke.kpi.gamelib.SceneListener;
 import sk.tuke.kpi.oop.game.*;
+import sk.tuke.kpi.oop.game.behaviours.FollowingRipley;
 import sk.tuke.kpi.oop.game.behaviours.RandomlyMoving;
 import sk.tuke.kpi.oop.game.characters.Alien;
 import sk.tuke.kpi.oop.game.characters.MotherAlien;
@@ -17,6 +18,7 @@ import sk.tuke.kpi.oop.game.items.Energy;
 import sk.tuke.kpi.oop.game.openables.Door;
 import sk.tuke.kpi.oop.game.openables.DoorOnButton;
 import sk.tuke.kpi.oop.game.openables.LockedDoor;
+import sk.tuke.kpi.oop.game.weapons.LaserWeapon;
 
 public class MyGame implements SceneListener {
     public static class Factory implements ActorFactory {
@@ -53,20 +55,11 @@ public class MyGame implements SceneListener {
                     return new Brick();
                 case "door button":
                     return new DoorButton(secondDoor);
+                case "laserWeapon":
+                    return new LaserWeapon(Direction.EAST);
                 default:
                     return null;
             }
         }
     }
-
-    /*@Override
-    public void sceneInitialized(@NotNull Scene scene) {
-        SceneListener.super.sceneInitialized(scene);
-        Ripley ripley = scene.getFirstActorByType(Ripley.class);
-        ripley.getHealth().setActualHealth(10);
-        ripley.setAmmo(10);
-        Ventilator ventilator = (Ventilator) scene.getFirstActorByName("ventilator");
-        Locker locker = (Locker) scene.getFirstActorByName("locker");
-
-    }*/
 }

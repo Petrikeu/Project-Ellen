@@ -15,7 +15,7 @@ public class AccessCard extends AbstractActor implements Collectible, Usable<Rip
     public void useWith(Ripley actor) {
         if(actor==null || getScene()==null) return;
         for(Actor otherActor : getScene().getActors()){
-            if(otherActor instanceof LockedDoor && actor.intersects(otherActor) && !(otherActor instanceof DoorOnButton)){
+            if(otherActor instanceof LockedDoor && actor.intersects(otherActor)){
                 LockedDoor lockedDoor = (LockedDoor) otherActor;
                 if(lockedDoor.isLocked()){
                     lockedDoor.unlock();

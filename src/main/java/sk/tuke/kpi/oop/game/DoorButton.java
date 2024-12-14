@@ -30,13 +30,13 @@ public class DoorButton extends AbstractActor {
         }
         if(actorPushing && !isOpened){
             System.out.println("Pushed");
-            //door.unlock();
-            door.open();
+            door.unlock();
+            //door.open();
             isOpened = true;
         }else if(!actorPushing && isOpened){
             System.out.println("Released");
-            //door.lock();
-            door.close();
+            door.lock();
+            //door.close();
             isOpened = false;
         }
     }

@@ -27,7 +27,7 @@ public class RandomlyMoving implements Behaviour<Movable> {
                     actor.startedMoving(direction);
                     actor.getAnimation().setRotation(direction.getAngle());
                 }),
-                new Wait<>((float) (Math.random()*5+1))
+                new Wait<>((float) (Math.random()%1+1))
             )
         ).scheduleFor(actor);
 
