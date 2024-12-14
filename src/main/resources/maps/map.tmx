@@ -19,7 +19,6 @@
   <object id="9" name="locker" x="19.3333" y="1085.33" width="16" height="16"/>
   <object id="11" name="first card" x="71.3333" y="1017.33" width="16" height="16"/>
   <object id="12" name="second door" type="lockedDoor" x="64" y="1056" width="32" height="16"/>
-  <object id="15" name="second door" type="lockedDoor" x="192" y="112" width="32" height="16"/>
   <object id="13" name="ventilator" x="96.6667" y="1220" width="32" height="32"/>
   <object id="14" name="alien" type="Alien" x="23.3333" y="1150.67" width="32" height="32"/>
   <object id="16" name="motherAlien" type="Alien" x="283.5" y="1089.5" width="112" height="162"/>

@@ -1,6 +1,8 @@
 package sk.tuke.kpi.oop.game.openables;
 
+import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Actor;
+import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.gamelib.map.MapTile;
@@ -22,7 +24,6 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
             isHorizontal = true;
             doorAnimation = new Animation("sprites/hdoor.png", 32, 16, 0.1f);
         }
-        setTiles();
         setAnimation(doorAnimation);
         updateAnimation();
     }
@@ -107,6 +108,15 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
                 getScene().getMap().getTile(firstX+i, firstY).setType(MapTile.Type.WALL);
             }else{
                 getScene().getMap().getTile(firstX, firstY+i).setType(MapTile.Type.WALL);
+            }
+        }
+    }
+    @Override
+    public void addedToScene(@NotNull Scene scene) {
+        super.addedToScene(scene);
+        for(Actor otherActor : scene.getActors()){
+            if(otherActor instanceof Door){
+                ((Door) otherActor).setTiles();
             }
         }
     }

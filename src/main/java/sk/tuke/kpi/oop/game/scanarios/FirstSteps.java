@@ -55,9 +55,6 @@ public class FirstSteps implements SceneListener {
         /*for(Actor otherActor : scene.getActors()){
             if(otherActor instanceof LockedDoor) ((LockedDoor) otherActor).lock();
         }*/
-        for(Actor otherActor : scene.getActors()){
-            if(otherActor instanceof Door) ((Door) otherActor).close();
-        }
 
         //ked otvori dvere, zacnu jej uberat hp
         scene.getMessageBus().subscribe(DOOR_OPENED, door ->{
