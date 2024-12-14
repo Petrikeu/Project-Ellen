@@ -7,6 +7,7 @@ public class MotherAlien extends Alien {
 
     public MotherAlien(int healthValue, Behaviour<? super Alien> behaviour){
         super(healthValue, behaviour);
+        setSpeed(1);
         setAnimation(new Animation("sprites/mother.png", 112, 162, 0.2f));
         getAnimation().stop();
 

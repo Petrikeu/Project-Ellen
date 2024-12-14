@@ -69,7 +69,4 @@ public class EscapeRoom implements SceneListener {
             }
         }
     }
-    /*@Override
-    public void sceneCreated(@NotNull Scene scene) {
-    }*/
 }

@@ -5,7 +5,6 @@ import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.characters.Ripley;
 import sk.tuke.kpi.oop.game.openables.LockedDoor;
-import sk.tuke.kpi.oop.game.openables.DoorOnButton;
 
 public class AccessCard extends AbstractActor implements Collectible, Usable<Ripley> {
     public AccessCard(){

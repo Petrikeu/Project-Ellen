@@ -14,13 +14,14 @@ import sk.tuke.kpi.oop.game.controllers.MovableController;
 import sk.tuke.kpi.oop.game.controllers.ShooterController;
 import sk.tuke.kpi.oop.game.items.*;
 import sk.tuke.kpi.oop.game.openables.Door;
-import sk.tuke.kpi.oop.game.openables.LockedDoor;
+import sk.tuke.kpi.oop.game.openables.DoorOnButton;
 
 import java.util.Objects;
 
-import static sk.tuke.kpi.oop.game.openables.Door.DOOR_OPENED;
 import static sk.tuke.kpi.oop.game.characters.Ripley.RIPLEY_DIED;
 import static sk.tuke.kpi.oop.game.Ventilator.VENTILATOR_REPAIRED;
+import static sk.tuke.kpi.oop.game.openables.Door.HOT_DOOR_OPENED;
+
 
 public class FirstSteps implements SceneListener {
     private Disposable energyDecreaseLoop;
@@ -38,37 +39,26 @@ public class FirstSteps implements SceneListener {
         scene.getInput().registerListener(shooterController);
 
         Backpack backpack = ripley.getBackpack();
-        /*if(backpack!=null){
-            for(int i=0; i<backpack.getCapacity(); i++){
-                backpack.add(null);
-            }
-        }*/
+        ripley.getBackpack().add(new Brick());
+
         scene.getGame().pushActorContainer(backpack);
 
-        //zamykanie dveri
-        /*for(Actor otherActor : scene.getActors()){
-            if(otherActor instanceof LockedDoor) ((LockedDoor) otherActor).lock();
-        }*/
-
         //ked otvori dvere, zacnu jej uberat hp
-        /*scene.getMessageBus().subscribe(DOOR_OPENED, door ->{
+        scene.getMessageBus().subscribe(HOT_DOOR_OPENED, door ->{
             if (door==null) return;
             energyDecreaseLoop = new Loop<>(
                 new ActionSequence<>(
                     new Invoke<Ripley>(() ->{
-                        if (ripley.getHealth().getValue()>0){
                             ripley.getHealth().drain(1);
                             System.out.println("HEALTH: "+ripley.getHealth().getValue());
-                        }
                     }),
-                    new Wait<>(1)
+                    new Wait<>(0.5F)
                 )
             ).scheduleFor(ripley);
-        });*/
+        });
 
         Disposable movableListener = scene.getInput().registerListener(movableController);
         Disposable keeperListener = scene.getInput().registerListener(keepercontroller);
-        //Disposable shooterListener = scene.getInput().registerListener(shooterController);
 
         scene.follow(ripley);
 
@@ -76,11 +66,8 @@ public class FirstSteps implements SceneListener {
             movableListener.dispose();
             keeperListener.dispose();
         });
-        /*scene.getMessageBus().subscribe(ALIEN_DIED, deadAlien ->{
-            if(deadAlien!=null) scene.removeActor(deadAlien);
-        });*/
 
-        scene.getMessageBus().subscribe(DOOR_OPENED, door ->{
+        scene.getMessageBus().subscribe(HOT_DOOR_OPENED, door ->{
             scene.getMessageBus().subscribe(VENTILATOR_REPAIRED, (Ventilator ventilator) ->{
                 energyDecreaseLoop.dispose();
             });
@@ -95,7 +82,7 @@ public class FirstSteps implements SceneListener {
         }
         for(Actor otherActor : scene.getActors()){
             if(Objects.equals(otherActor.getName(), "exit door")){
-                if(((Door) otherActor).isOpen()){
+                if(((DoorOnButton) otherActor).isOpen()){
                     scene.getGame().getOverlay().drawText("Well done!", 100, 100);
                 }
             }

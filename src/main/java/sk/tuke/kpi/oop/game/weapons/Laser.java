@@ -14,7 +14,7 @@ public class Laser extends Bullet {
     private Armed laserWeapon;
 
     public Laser(Armed laserWeapon){
-        this.speed = 6;
+        this.speed = 12;
         this.laserWeapon = laserWeapon;
         setAnimation(new Animation("sprites/laser.png", 16, 16));
         getAnimation().setRotation(laserWeapon.getAnimation().getRotation());

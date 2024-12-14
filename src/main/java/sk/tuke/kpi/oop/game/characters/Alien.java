@@ -15,7 +15,7 @@ import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.actions.Move;
 
 public class Alien extends AbstractActor implements Movable, Enemy, Alive {
-    private int speed = 1;
+    private int speed = 2;
     private boolean isMoving;
     private Move<?> currentMove;
     private final Health health;

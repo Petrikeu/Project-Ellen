@@ -42,7 +42,7 @@ public class Shooter extends AbstractActor implements Armed {
                 new Invoke<>(() ->{
                     new Fire<>().scheduleFor(this);
                 }),
-                new Wait<>(1)
+                new Wait<>(2)
             )
         ).scheduleFor(this);
     }

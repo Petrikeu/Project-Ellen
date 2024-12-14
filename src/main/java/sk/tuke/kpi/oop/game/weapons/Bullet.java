@@ -16,7 +16,7 @@ public class Bullet extends AbstractActor implements Fireable {
     private int damage = 50;
 
     public Bullet(){
-        this.speed = 4;
+        this.speed = 8;
         setAnimation(new Animation("sprites/bullet.png", 16, 16));
     }
     @Override

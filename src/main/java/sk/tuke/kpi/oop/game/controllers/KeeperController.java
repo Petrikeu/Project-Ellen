@@ -41,29 +41,6 @@ public class KeeperController implements KeyboardListener {
         if(key== Input.Key.B &&(keeper.getBackpack().peek() instanceof Usable)) {
             whenBisPressed();
         }
-            /*for(Actor otherActor : Objects.requireNonNull(keeper.getScene()).getActors()){
-                if(usable instanceof AccessCard && (otherActor instanceof LockedDoor && keeper.intersects(otherActor))){
-                    System.out.println("ODOMYKAM");
-                    new Use<>(usable).scheduleForIntersectingWith(keeper);
-                    keeper.getBackpack().remove((Collectible) usable);
-                }else if(usable instanceof Hammer && otherActor instanceof Repairable && keeper.intersects(otherActor)){
-                    System.out.println("OPRAVUJEM");
-                    new Use<>(usable).scheduleForIntersectingWith(keeper);
-                    keeper.getBackpack().remove((Collectible) usable);
-                }else if(usable instanceof Wrench && otherActor instanceof DefectiveLight && keeper.intersects(otherActor)){
-                    System.out.println("OPRAVUJEM DEFECTIVE LIGHT");
-                    new Use<>(usable).scheduleForIntersectingWith(keeper);
-                    keeper.getBackpack().remove((Collectible) usable);
-                } else if(usable instanceof FireExtinguisher && otherActor instanceof Reactor && keeper.intersects(otherActor)){
-                    System.out.println("OPRAVUJEM REACTOR");
-                    new Use<>(usable).scheduleForIntersectingWith(keeper);
-                    keeper.getBackpack().remove((Collectible) usable);
-                }else{
-                    new Use<>(usable).scheduleForIntersectingWith(keeper);
-                    keeper.getBackpack().remove((Collectible) usable);
-                }
-            }*/
-
     }
     public void whenBisPressed() {
         if (keeper.getBackpack().peek() instanceof Usable) {

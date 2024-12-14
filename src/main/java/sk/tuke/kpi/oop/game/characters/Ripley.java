@@ -12,7 +12,7 @@ import sk.tuke.kpi.oop.game.weapons.Firearm;
 import sk.tuke.kpi.oop.game.weapons.Gun;
 
 public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Armed {
-    private int speed = 1;
+    private int speed = 2;
     private final Backpack backpack;
     private final Health health;
     private boolean isMoving;
@@ -43,9 +43,6 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Arm
             }
         });
         weapon = new Gun(10, 100);
-        //weapon.setOwner(this);
-
-        //checkEnergy();
     }
     @Override
     public int getSpeed() {

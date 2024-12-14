@@ -28,7 +28,6 @@ public class Health {
         actualHealth += amount;
     }
     public void restore(){
-        //if(actualHealth==maxHealth) return;
         actualHealth = maxHealth;
     }
     public void drain(int amount){

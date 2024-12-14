@@ -5,7 +5,7 @@ import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.characters.Armed;
   import sk.tuke.kpi.oop.game.characters.Shooter;
   import sk.tuke.kpi.oop.game.weapons.Fireable;
-  import sk.tuke.kpi.oop.game.weapons.LaserWeapon;
+  import sk.tuke.kpi.oop.game.characters.LaserWeapon;
 
 public class Fire<A extends Armed> extends AbstractAction<A> {
     @Override

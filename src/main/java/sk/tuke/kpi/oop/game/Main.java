@@ -15,10 +15,6 @@ public class Main {
         FirstSteps firstStepScenario = new FirstSteps();
         scene.addListener(firstStepScenario);
 
-        /*MissionImpossible missionImpossible = new MissionImpossible();
-        scene.addListener(missionImpossible);*/
-        /*EscapeRoom escapeRoom = new EscapeRoom();
-        scene.addListener(escapeRoom);*/
         MyGame myGame = new MyGame();
         scene.addListener(myGame);
 

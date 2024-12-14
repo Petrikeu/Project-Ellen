@@ -3,8 +3,6 @@ package sk.tuke.kpi.oop.game;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.gamelib.messages.Topic;
-import sk.tuke.kpi.oop.game.characters.Ripley;
-
 
 public class Ventilator extends AbstractActor implements Repairable {
     private boolean repaired;

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="80" height="80" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="26">
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="80" height="80" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="96">
  <tileset firstgid="1" name="tileset1" tilewidth="16" tileheight="16" tilecount="500" columns="20">
   <image source="tilesets/tileset01.png" width="320" height="400"/>
  </tileset>
@@ -8,27 +8,76 @@
  </tileset>
  <layer id="1" name="background" width="80" height="80">
   <data encoding="base64" compression="gzip">
-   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
+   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
   </data>
  </layer>
- <layer id="2" name="walls" width="80" height="80" visible="0">
+ <layer id="2" name="walls" width="80" height="80">
   <data encoding="base64" compression="gzip">
-   H4sIAAAAAAAACu3YMQrEIBBA0eT+59xuyxxgy0CSia4zlb4HNhICfgTFY9+2o3CsJlr7SA/97vP//ms10Zr16zOy5rfmq9EvZ6SFfqeR80O/k345lXfnFfsBAAAAAAAAAAAAAAAAAAAAdT7786AtaqVhn7dG+rXpl6PfuOi8uM5/C8aMevZXxR7UL0e/HP1y9MtZuV8F/XJm7vd077t+kzVzv9acfjH9cvTL0S8nenf2ftDnByT6vOgAZAAA
+   H4sIAAAAAAAACu2aa27EIAyE2/ufs/eo9kfU1AJs/IAx+JNW2iYBxhMb6CZfX/j8fOs+hZ7y2Z+WVzd46JU/vWtvyEWPGLm2J/sojckjV0/zcEc8J3i4u54ye4iiHUXHDGia0fRwIGrN4iGyTlRdD8jefcigDx1Ujej39gFVI6ouCqpOVF0UVJ2ouiioOlF1UVB1ouqioOpE1UVB1Ymqi4KqE1UXBVUnqi4Kqs4M/3+ga0TW9iGDPlSNyNrezD7PXfWMJIN3H7ReRMaXJfceNHqj/cvG7meXVEdWdvuY2bs3u945O8W/Nyvf4TvRP4r1vTau7xvh3sOSvKOVfe3YAfWvmKP8s3Gjf5a5rua/cYy9c1Jfyr/5NprrMkNj7M1hku9c3ydS/tkY+ac9vvt3i5WUfzZae46I/cyp3Ljn9aT8s1H+2Sj/bJzuX/S6doN/kmMe/Z/mXy/XPPdc0fu/nftCzTgW/7y1rOjLe5zy7/84NN+5Wtjtn+Q6hPxb6d/MnCWZ47L4J5m7o/Ils3+jHJhdC7Xr5agdp9lrjZbMfx5jWM5r2rbiaV1jjU+Sf1Yi/ZP0GVnn0vqdGUdTv96s9E9TvzN7f+/9UEvL6Nju/LOOG70Wjvzr3TevOV5Tv5p6joTzT9PeMjanYXa80/0b5Xarf27ui9hncTH0jkX4J4lPOv8i4OGfdz7c5p+nllY9t84j1C9XP6vuPVfLXrnspZEbf5V/q3LEow/Nnkmy99LW1Iq18R2Lpb1mjeyN3fIPGYs+7T0+zb8dn2fslp7R38Uf5Z8NlDUgK7/iZhWOAGQAAA==
   </data>
  </layer>
  <objectgroup id="3" name="actors">
-  <object id="8" name="ellen" type="Ripley" x="16" y="1232" width="32" height="32"/>
+  <object id="8" name="ellen" type="Ripley" x="799" y="771.333" width="32" height="32"/>
   <object id="10" name="locked door" type="lockedDoor" x="144" y="1152" width="16" height="32"/>
   <object id="9" name="locker" x="16" y="1088" width="16" height="16"/>
   <object id="11" name="card" x="71.3333" y="1017.33" width="16" height="16"/>
   <object id="12" name="second door" type="lockedDoor" x="64" y="1056" width="32" height="16"/>
-  <object id="14" name="alien" type="Alien" x="64.3333" y="1136.67" width="32" height="32"/>
-  <object id="18" name="shooter" type="Shooter" x="252.25" y="949" width="16" height="16"/>
-  <object id="19" name="shooter2" type="Shooter" x="195" y="942.5" width="16" height="16"/>
+  <object id="14" name="alien" type="running" x="64.3333" y="1136.67" width="32" height="32"/>
+  <object id="18" name="south shooter" type="Shooter" x="428.75" y="848.25" width="16" height="16"/>
   <object id="21" name="brick" x="127.333" y="1072.67" width="16" height="16"/>
   <object id="22" name="door button" x="112.167" y="1232.5" width="16" height="16"/>
-  <object id="23" name="laserWeapon" x="286" y="944.03" width="16" height="32"/>
+  <object id="23" name="laserWeapon" x="896" y="272.03" width="16" height="32"/>
   <object id="24" name="casual horizontal door" type="Door" x="32" y="1184" width="32" height="16"/>
-  <object id="25" name="alien" type="Alien" x="63.6667" y="1094.33" width="32" height="32"/>
+  <object id="25" name="alien" type="running" x="63.6667" y="1094.33" width="32" height="32"/>
+  <object id="26" name="north shooter" type="Shooter" x="556.208" y="1135.71" width="16" height="16"/>
+  <object id="27" name="west shooter" type="Shooter" x="767.583" y="980.083" width="16" height="16"/>
+  <object id="28" name="south shooter" type="Shooter" x="445.5" y="849.25" width="16" height="16"/>
+  <object id="29" name="brick" x="690" y="965.5" width="16" height="16"/>
+  <object id="30" name="brick" x="531" y="988.5" width="16" height="16"/>
+  <object id="31" name="brick" x="404" y="887" width="16" height="16"/>
+  <object id="32" name="button door 1" type="DoorOnButton" x="656" y="1104" width="16" height="32"/>
+  <object id="33" name="button door 2" type="DoorOnButton" x="688" y="1104" width="16" height="32"/>
+  <object id="34" name="button door 3" type="DoorOnButton" x="720" y="1104" width="16" height="32"/>
+  <object id="35" name="button 3" x="688" y="1008" width="16" height="16"/>
+  <object id="36" name="button 2" x="640.208" y="1007.71" width="16" height="16"/>
+  <object id="37" name="button 1" x="531" y="1037.33" width="16" height="16"/>
+  <object id="50" name="button door 4" type="DoorOnButton" x="800" y="864" width="32" height="16"/>
+  <object id="51" name="casual vertical" type="Door" x="784" y="1104" width="16" height="32"/>
+  <object id="55" name="alien" x="877.5" y="989" width="32" height="32"/>
+  <object id="56" name="motherAlien" x="980.5" y="956.5" width="112" height="162"/>
+  <object id="58" name="alien" x="1021" y="900.5" width="32" height="32"/>
+  <object id="59" name="alien" x="1152" y="900.5" width="32" height="32"/>
+  <object id="60" name="alien" x="817.5" y="1054" width="32" height="32"/>
+  <object id="61" name="alien" x="1195.5" y="1001" width="32" height="32"/>
+  <object id="64" name="alien" x="962" y="1172" width="32" height="32"/>
+  <object id="65" name="alien" x="1112" y="1031.5" width="32" height="32"/>
+  <object id="66" name="alien" x="890" y="898.5" width="32" height="32"/>
+  <object id="67" name="alien" x="916" y="1060" width="32" height="32"/>
+  <object id="68" name="alien" x="876" y="1157.5" width="32" height="32"/>
+  <object id="69" name="ammo" x="1229.5" y="883" width="16" height="16"/>
+  <object id="70" name="brick" x="1222.33" y="1193" width="16" height="16"/>
+  <object id="71" name="alien" x="1025.33" y="1122" width="32" height="32"/>
+  <object id="72" name="alien" x="1114" y="1101.33" width="32" height="32"/>
+  <object id="73" name="button 4" x="1039" y="1041" width="16" height="16"/>
+  <object id="74" name="hot door" type="door" x="800" y="736" width="32" height="16"/>
+  <object id="75" name="ventilator" type="Ventilator" x="1118.73" y="703" width="32" height="32"/>
+  <object id="77" name="laserWeapon" x="1056" y="272.667" width="16" height="32"/>
+  <object id="78" name="laserWeapon" x="733.333" y="272.667" width="16" height="32"/>
+  <object id="79" name="west shooter" type="Shooter" x="1168" y="431.333" width="16" height="16"/>
+  <object id="80" name="west shooter" type="Shooter" x="1199.67" y="367.667" width="16" height="16"/>
+  <object id="81" name="east shooter" type="Shooter" x="576" y="399.333" width="16" height="16"/>
+  <object id="82" name="east shooter" type="Shooter" x="736.667" y="511.333" width="16" height="16"/>
+  <object id="84" name="south shooter" type="Shooter" x="688.25" y="95.75" width="16" height="16"/>
+  <object id="85" name="west shooter" type="Shooter" x="1183.33" y="175.333" width="16" height="16"/>
+  <object id="86" name="south shooter" type="Shooter" x="1040.12" y="64.3333" width="16" height="16"/>
+  <object id="87" name="south shooter" type="Shooter" x="751.083" y="65.2083" width="16" height="16"/>
+  <object id="88" name="east  shooter" type="Shooter" x="624.333" y="144.667" width="16" height="16"/>
+  <object id="89" name="east  shooter" type="Shooter" x="1150.67" y="144" width="16" height="16"/>
+  <object id="90" name="south shooter" type="Shooter" x="593" y="193.167" width="16" height="16"/>
+  <object id="91" name="south shooter" type="Shooter" x="1198.75" y="209.25" width="16" height="16"/>
+  <object id="92" name="exit door" type="DoorOnButton" x="656" y="16" width="16" height="32"/>
+  <object id="93" name="brick" x="1093" y="225.5" width="16" height="16"/>
+  <object id="94" name="exit button" x="768.5" y="16.5" width="16" height="16"/>
+  <object id="95" name="casual horizontal door" type="Door" x="1104" y="624" width="32" height="16"/>
  </objectgroup>
 </map>

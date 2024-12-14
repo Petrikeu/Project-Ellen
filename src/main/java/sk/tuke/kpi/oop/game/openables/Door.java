@@ -49,10 +49,6 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         isOpened = true;
         int firstX = getPosX()/16;
         int firstY = getPosY()/16;
-        /*int secondX = isHorizontal ? getPosX()/16+1 : getPosX()/16;
-        int secondY = isHorizontal ? getPosY()/16 : getPosY()/16+1;
-        getScene().getMap().getTile(firstX, firstY).setType(MapTile.Type.CLEAR);
-        getScene().getMap().getTile(secondX, secondY).setType(MapTile.Type.CLEAR);*/
         int tileCount = isHorizontal ? doorAnimation.getWidth()/16 : doorAnimation.getHeight()/16;
         for(int i=0; i<tileCount; i++){
             if(isHorizontal){
@@ -63,6 +59,9 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         }
         updateAnimation();
         getScene().getMessageBus().publish(DOOR_OPENED, this);
+        if(getName().equals("hot door")){
+            getScene().getMessageBus().publish(HOT_DOOR_OPENED, this);
+        }
     }
     @Override
     public void close() {
@@ -70,10 +69,6 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         isOpened = false;
         int firstX = getPosX()/16;
         int firstY = getPosY()/16;
-        /*int secondX = isHorizontal ? getPosX()/16+1 : getPosX()/16;
-        int secondY = isHorizontal ? getPosY()/16 : getPosY()/16+1;
-        getScene().getMap().getTile(firstX, firstY).setType(MapTile.Type.WALL);
-        getScene().getMap().getTile(secondX, secondY).setType(MapTile.Type.WALL);*/
         int tileCount = isHorizontal ? doorAnimation.getWidth()/16 : doorAnimation.getHeight()/16;
         for(int i=0; i<tileCount; i++){
         if(isHorizontal){
@@ -125,4 +120,6 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
     }
     public static final Topic<Door> DOOR_OPENED = Topic.create("door opened", Door.class);
     public static final Topic<Door> DOOR_CLOSED = Topic.create("door closed", Door.class);
+    public static final Topic<Door> HOT_DOOR_OPENED = Topic.create("door closed", Door.class);
+
 }
