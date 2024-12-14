@@ -11,8 +11,10 @@ import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.actions.Fire;
+import sk.tuke.kpi.oop.game.weapons.Fireable;
 import sk.tuke.kpi.oop.game.weapons.Firearm;
 import sk.tuke.kpi.oop.game.weapons.Gun;
+import sk.tuke.kpi.oop.game.weapons.Laser;
 
 public class Shooter extends AbstractActor implements Armed {
     private Firearm weapon;
@@ -43,5 +45,10 @@ public class Shooter extends AbstractActor implements Armed {
                 new Wait<>(1)
             )
         ).scheduleFor(this);
+    }
+    public Fireable fireLaser(){
+        Laser laser = new Laser(this);
+        laser.setSpeed(3);
+        return laser;
     }
 }

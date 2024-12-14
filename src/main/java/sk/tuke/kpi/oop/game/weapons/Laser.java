@@ -7,12 +7,13 @@ import sk.tuke.kpi.gamelib.actions.Invoke;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.characters.Alive;
+import sk.tuke.kpi.oop.game.characters.Armed;
 
 public class Laser extends Bullet {
     private int speed;
-    private LaserWeapon laserWeapon;
+    private Armed laserWeapon;
 
-    public Laser(LaserWeapon laserWeapon){
+    public Laser(Armed laserWeapon){
         this.speed = 6;
         this.laserWeapon = laserWeapon;
         setAnimation(new Animation("sprites/laser.png", 16, 16));
@@ -23,7 +24,9 @@ public class Laser extends Bullet {
     public int getSpeed() {
         return speed;
     }
-
+    public void setSpeed(int speed){
+        this.speed = speed;
+    }
     @Override
     public void addedToScene(@NotNull Scene scene) {
         super.addedToScene(scene);

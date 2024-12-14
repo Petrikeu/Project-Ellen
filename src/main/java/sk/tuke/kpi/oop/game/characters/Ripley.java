@@ -42,7 +42,7 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Arm
                 getScene().getMessageBus().publish(Ripley.RIPLEY_DIED, this);
             }
         });
-        weapon = new Gun(100, 100);
+        weapon = new Gun(10, 100);
         //weapon.setOwner(this);
 
         //checkEnergy();

@@ -38,12 +38,6 @@ public class FirstSteps implements SceneListener {
         scene.getInput().registerListener(shooterController);
 
         Backpack backpack = ripley.getBackpack();
-        ripley.getBackpack().add(new Hammer());
-        ripley.getBackpack().add(new Wrench());
-        ripley.getBackpack().add(new Hammer());
-
-        ripley.getBackpack().add(new FireExtinguisher());
-
         /*if(backpack!=null){
             for(int i=0; i<backpack.getCapacity(); i++){
                 backpack.add(null);

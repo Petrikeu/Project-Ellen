@@ -20,7 +20,6 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
     private Move<?> currentMove;
     private final Health health;
     private final Behaviour<? super Alien> behaviour;
-    //public static final Topic<Alien> ALIEN_DIED = Topic.create("ALIEN_DIED", Alien.class);
     public Alien(){
         this(100, null);
     }
@@ -29,11 +28,6 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
         isMoving = false;
         getAnimation().stop();
         health = new Health(healthValue, healthValue);
-        /*health.onFatigued(() -> {
-            if(getScene()!=null){
-                getScene().getMessageBus().publish(Alien.ALIEN_DIED, this);
-            }
-        });*/
         this.behaviour = behaviour;
     }
     public void setCurrentMove(Move<?> move){
@@ -82,10 +76,10 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
                     for(Actor otherActor : scene.getActors()){
                         if(otherActor instanceof Alive && !(otherActor instanceof Enemy)&&(otherActor.intersects(this))){
                             if(this instanceof MotherAlien) {
-                                ((Alive) otherActor).getHealth().drain(20);
-                                System.out.println("VELKE AU!"+ ((Alive) otherActor).getHealth().getValue());
+                                ((Alive) otherActor).getHealth().drain(50);
+                                System.out.println("BIG AU!"+ ((Alive) otherActor).getHealth().getValue());
                             }else {
-                                ((Alive) otherActor).getHealth().drain(1);
+                                ((Alive) otherActor).getHealth().drain(10);
                                 System.out.println("AU!"+ ((Alive) otherActor).getHealth().getValue());
                             }
                         }

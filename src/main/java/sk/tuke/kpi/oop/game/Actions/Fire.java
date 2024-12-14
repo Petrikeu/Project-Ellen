@@ -3,7 +3,9 @@ package sk.tuke.kpi.oop.game.actions;
   import sk.tuke.kpi.gamelib.framework.actions.AbstractAction;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.characters.Armed;
+  import sk.tuke.kpi.oop.game.characters.Shooter;
   import sk.tuke.kpi.oop.game.weapons.Fireable;
+  import sk.tuke.kpi.oop.game.weapons.LaserWeapon;
 
 public class Fire<A extends Armed> extends AbstractAction<A> {
     @Override
@@ -14,6 +16,12 @@ public class Fire<A extends Armed> extends AbstractAction<A> {
             return;
         }
         Fireable fireable = armed.getFirearm().fire();
+        //AK IDE O LASER
+        if(armed instanceof LaserWeapon){
+            fireable = ((LaserWeapon) armed).fireLaser();
+        } else if( armed instanceof Shooter){
+            fireable = ((Shooter) armed).fireLaser();
+        }
         if(fireable==null){
             setDone(true);
             return;

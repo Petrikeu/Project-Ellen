@@ -35,9 +35,10 @@ public class MyGame implements SceneListener {
                     return new Ammo();
                 case "locker":
                     return new Locker();
-                case "first door":
-                    return new LockedDoor("first door", Door.Orientation.VERTICAL);
-                case "first card":
+                case "casual horizontal door": return new Door("casueal horizontal door", Door.Orientation.HORIZONTAL);
+                case "locked door":
+                    return new LockedDoor("door1", Door.Orientation.VERTICAL);
+                case "card":
                     return new AccessCard();
                 case "second door":
                     return secondDoor = new DoorOnButton("second door", Door.Orientation.HORIZONTAL);
@@ -55,8 +56,8 @@ public class MyGame implements SceneListener {
                     return new Brick();
                 case "door button":
                     return new DoorButton(secondDoor);
-                case "laserWeapon":
-                    return new LaserWeapon(Direction.EAST);
+                /*case "laserWeapon":
+                    return new LaserWeapon(Direction.EAST);*/
                 default:
                     return null;
             }
