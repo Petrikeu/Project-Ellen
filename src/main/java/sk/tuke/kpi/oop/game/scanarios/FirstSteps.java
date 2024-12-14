@@ -13,7 +13,6 @@ import sk.tuke.kpi.oop.game.controllers.KeeperController;
 import sk.tuke.kpi.oop.game.controllers.MovableController;
 import sk.tuke.kpi.oop.game.controllers.ShooterController;
 import sk.tuke.kpi.oop.game.items.*;
-import sk.tuke.kpi.oop.game.openables.Door;
 import sk.tuke.kpi.oop.game.openables.DoorOnButton;
 
 import java.util.Objects;
@@ -39,7 +38,6 @@ public class FirstSteps implements SceneListener {
         scene.getInput().registerListener(shooterController);
 
         Backpack backpack = ripley.getBackpack();
-        ripley.getBackpack().add(new Brick());
 
         scene.getGame().pushActorContainer(backpack);
 
