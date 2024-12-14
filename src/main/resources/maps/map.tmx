@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="80" height="80" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="19">
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="80" height="80" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="23">
  <tileset firstgid="1" name="tileset1" tilewidth="16" tileheight="16" tilecount="500" columns="20">
   <image source="tilesets/tileset01.png" width="320" height="400"/>
  </tileset>
+ <tileset firstgid="501" name="tileset2" tilewidth="16" tileheight="16" tilecount="500" columns="20">
+  <image source="tilesets/tileset02.png" width="320" height="400"/>
+ </tileset>
  <layer id="1" name="background" width="80" height="80">
   <data encoding="base64" compression="gzip">
-   H4sIAAAAAAAACu3YwYnCUBSG0dvB1DFOAa5GC8hqxp0re7ALq0gpKc0bcCATxBhfQoicAz8PxEX8eCIYAQAAAAAAAAAAAAAAAAAAAAAAAKzNOaKpIk7dfSz9UCvRtsvFsbd8rdZwWN61pt/ub9WSD7YSc/W7TPBsa+D+va7q/W50uv37HdnmWbhm2U86j0d3r3sHh94zNP30u0e/MvqV0a/MM/2mmH763eP7W0a/Mm2/zzw3ua/Qb6y233eeu9w+9Bur7feT52/uEPqNdfv/oJ5779rvChXP+18AZAAA
+   H4sIAAAAAAAACu3YQWrCUBSG0Us30HVYO3ekLiAj7cyRe3BDWUqW5g1UiEEa42sIkXPg54E40I8nASMAAAAAAAAAAAAAAAAAAAAAAACApblENFXEubvPuT/UQrTtcnHqLV+rNRyWd63pt7utmvODLcRU/b4/7s935f69ruo9Nzrd7p4jmzwL18z7Tafx193r3sGh9wxNP/0e0a+MfmX0K/NMv/+Yfvo94vdbRr8ybb9Vnl+5deg3Vttvm+cutw/9xmr7HfI85n5Cv7F+/z+op9679rsCCStF0QBkAAA=
   </data>
  </layer>
  <layer id="2" name="walls" width="80" height="80" visible="0">
@@ -22,6 +25,10 @@
   <object id="13" name="ventilator" x="96.6667" y="1220" width="32" height="32"/>
   <object id="14" name="alien" type="Alien" x="23.3333" y="1150.67" width="32" height="32"/>
   <object id="16" name="motherAlien" type="Alien" x="283.5" y="1089.5" width="112" height="162"/>
-  <object id="18" name="shooter" type="Shooter" x="240" y="1072" width="16" height="16"/>
+  <object id="18" name="shooter" type="Shooter" x="240.25" y="1088.5" width="16" height="16"/>
+  <object id="19" name="shooter2" type="Shooter" x="170" y="1202.5" width="16" height="16"/>
+  <object id="20" name="door switch" x="96.5" y="1105.5" width="16" height="16"/>
+  <object id="21" name="brick" x="86" y="1150" width="16" height="16"/>
+  <object id="22" name="door button" x="54.5" y="1102.5" width="16" height="16"/>
  </objectgroup>
 </map>

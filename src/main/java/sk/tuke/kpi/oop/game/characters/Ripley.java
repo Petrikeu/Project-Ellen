@@ -51,9 +51,6 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Arm
     public int getSpeed() {
         return speed;
     }
-    public void setAmmo(int ammo){
-        weapon.setAmmo(ammo);
-    }
     public int getAmmo(){
         return weapon.getAmmo();
     }

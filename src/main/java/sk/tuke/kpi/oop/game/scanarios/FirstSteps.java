@@ -57,7 +57,7 @@ public class FirstSteps implements SceneListener {
         }*/
 
         //ked otvori dvere, zacnu jej uberat hp
-        scene.getMessageBus().subscribe(DOOR_OPENED, door ->{
+        /*scene.getMessageBus().subscribe(DOOR_OPENED, door ->{
             if (door==null) return;
             energyDecreaseLoop = new Loop<>(
                 new ActionSequence<>(
@@ -70,7 +70,7 @@ public class FirstSteps implements SceneListener {
                     new Wait<>(1)
                 )
             ).scheduleFor(ripley);
-        });
+        });*/
 
         Disposable movableListener = scene.getInput().registerListener(movableController);
         Disposable keeperListener = scene.getInput().registerListener(keepercontroller);

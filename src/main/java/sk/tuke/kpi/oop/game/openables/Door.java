@@ -89,6 +89,9 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
     public boolean isOpen() {
         return isOpened;
     }
+    public void setIsOpened(boolean isOpened){
+        this.isOpened = isOpened;
+    }
     public void updateAnimation(){
         if(isOpen()){
             doorAnimation.setPlayMode(Animation.PlayMode.ONCE);
